@@ -1,3 +1,7 @@
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/spline-sans-mono";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,6 +9,28 @@
 @layer base {
   :root {
     color-scheme: dark;
+
+    /* Paleta em OKLCH (L C H). Grafite frio + laranja-sinal + verde-fosforo. */
+    --c-ink: 0.145 0.006 255;
+    --c-ink-800: 0.185 0.007 255;
+    --c-ink-700: 0.165 0.007 255;
+    --c-ink-600: 0.225 0.008 255;
+
+    --c-surface: 0.205 0.008 255;
+    --c-surface-soft: 0.238 0.009 255;
+    --c-line: 0.315 0.012 255;
+
+    --c-accent: 0.70 0.17 55;
+    --c-accent-soft: 0.81 0.145 62;
+    --c-accent-dim: 0.56 0.13 52;
+
+    --c-economy: 0.83 0.15 158;
+    --c-economy-soft: 0.72 0.15 158;
+
+    --c-content: 0.905 0.008 90;
+    --c-content-muted: 0.745 0.011 92;
+    --c-content-faint: 0.605 0.012 92;
+    --c-paper: 0.975 0.006 90;
   }
 
   html {
@@ -12,75 +38,230 @@
   }
 
   body {
-    @apply bg-ink text-content font-sans antialiased;
+    @apply bg-ink font-sans text-content antialiased;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    line-height: 1.65;
   }
 
   h1,
   h2,
-  h3 {
-    @apply font-semibold tracking-tight text-white;
+  h3,
+  h4 {
+    @apply font-display text-paper;
     text-wrap: balance;
+    line-height: 1.02;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   a {
-    @apply transition-colors;
+    @apply transition-colors duration-200;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-ink;
+    @apply outline-none ring-2 ring-accent-soft ring-offset-2 ring-offset-ink;
+    border-radius: 2px;
   }
 
   ::selection {
-    background: rgba(109, 94, 246, 0.35);
+    background: oklch(var(--c-accent) / 0.9);
+    color: oklch(var(--c-ink));
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--c-ink));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--c-line));
+    border-radius: 99px;
+    border: 3px solid oklch(var(--c-ink));
   }
 }
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-content px-5 sm:px-7 lg:px-8;
   }
 
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition
-      focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
-  }
-
-  .btn-primary {
-    @apply btn bg-accent text-white hover:bg-accent-soft shadow-glow;
-  }
-
-  .btn-secondary {
-    @apply btn border border-surface-line bg-surface/60 text-content hover:border-accent/60 hover:text-white;
-  }
-
-  .card {
-    @apply rounded-xl2 border border-surface-line bg-surface/70 p-6 shadow-panel;
-  }
-
-  .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-surface-line bg-surface-soft px-3 py-1
-      text-xs font-medium uppercase tracking-wider text-content-muted;
-  }
-
-  .section {
-    @apply py-16 sm:py-20 lg:py-24;
-  }
-
+  /* ---- Tipografia ---- */
   .h-display {
-    @apply text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight;
+    font-family: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-stretch: 115%;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    font-size: clamp(2.6rem, 6vw + 0.5rem, 5.1rem);
   }
 
   .h-section {
-    @apply text-3xl sm:text-4xl font-semibold tracking-tight;
+    font-family: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 720;
+    font-stretch: 110%;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    font-size: clamp(1.95rem, 2.6vw + 0.9rem, 3rem);
   }
 
   .lead {
-    @apply text-lg text-content-muted leading-relaxed;
+    @apply text-lg text-content-muted sm:text-xl;
+    line-height: 1.6;
+    max-width: 40ch;
+  }
+  .lead-wide {
+    max-width: 62ch;
+  }
+
+  /* Rotulo de secao: mono, curto, com marca de indice — substitui o "eyebrow" */
+  .tag {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-content-faint;
+  }
+  .tag::before {
+    content: "";
+    width: 1.4rem;
+    height: 1px;
+    background: oklch(var(--c-accent) / 0.8);
+  }
+  .tag-eco::before {
+    background: oklch(var(--c-economy) / 0.85);
+  }
+
+  /* ---- Botoes: cantos retos, sem pilula-SaaS ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold;
+    transition:
+      transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink shadow-signal hover:bg-accent-soft;
+    font-weight: 700;
+  }
+  .btn-secondary {
+    @apply btn border border-surface-line bg-surface/50 text-content hover:border-accent/70 hover:text-paper;
+  }
+  .btn-ghost {
+    @apply btn text-content-muted hover:text-paper;
+  }
+
+  /* ---- Painel: superficie com filete e brilho superior sutil ---- */
+  .panel {
+    @apply rounded-xl2 border border-surface-line bg-surface/70 shadow-panel;
+  }
+  .panel-inset {
+    @apply rounded-lg border border-surface-line bg-ink-700;
+  }
+
+  /* Linha de leitura (readout) estilo instrumento */
+  .readout {
+    font-family: "Spline Sans Mono Variable", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
   }
 
   .link-muted {
-    @apply text-content-muted hover:text-white;
+    @apply text-content-muted hover:text-paper;
+  }
+  .link-signal {
+    @apply font-medium text-accent-soft hover:text-paper;
+  }
+
+  .hr-hair {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(var(--c-line)) 20%,
+      oklch(var(--c-line)) 80%,
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  /* Papel-milimetrado / grade de osciloscopio */
+  .bg-graph {
+    background-image:
+      linear-gradient(oklch(var(--c-paper) / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(var(--c-paper) / 0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .bg-graph-fine {
+    background-image:
+      linear-gradient(oklch(var(--c-paper) / 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(var(--c-paper) / 0.028) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* ---- Motion: revelacoes ligadas por .js, seguras p/ no-JS e reduced-motion ---- */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes signal-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .live-dot {
+    animation: signal-blink 1.8s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .live-dot,
+  [data-scope] {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

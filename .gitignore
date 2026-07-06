@@ -16,3 +16,8 @@ Thumbs.db
 .omc/
 .dr_ai/
 docs/
+# ferramentas de design/agentes instaladas localmente (nao publicar)
+.claude/
+.impeccable/
+.github/skills/
+PRODUCT.md

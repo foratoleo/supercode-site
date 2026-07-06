@@ -1,26 +1,30 @@
 ---
 import { site, nav } from "../config/site";
 import Button from "./Button.astro";
+import Logo from "./Logo.astro";
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || path === href + "/";
 ---
-<header class="sticky top-0 z-50 border-b border-surface-line/70 bg-ink/80 backdrop-blur">
+<header class="sticky top-0 z-header border-b border-surface-line/70 bg-ink/85 backdrop-blur-md">
   <div class="container-x flex h-16 items-center justify-between gap-4">
     <a href="/" class="flex items-center gap-2.5" aria-label={`${site.name} — página inicial`}>
-      <img src="/favicon.svg" alt="" width="28" height="28" class="h-7 w-7" />
-      <span class="text-lg font-semibold tracking-tight text-white">{site.name}</span>
+      <Logo class="h-8 w-8" />
+      <span class="font-display text-lg font-bold tracking-tight text-paper" style="font-stretch:108%">{site.name}</span>
     </a>
 
     <nav aria-label="Principal" class="hidden items-center gap-1 md:flex">
       {nav.map((item) => (
         <a
           href={item.href}
-          class={`rounded-full px-3 py-2 text-sm font-medium ${
-            isActive(item.href) ? "text-white" : "text-content-muted hover:text-white"
+          class={`relative rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+            isActive(item.href) ? "text-paper" : "text-content-muted hover:text-paper"
           }`}
           aria-current={isActive(item.href) ? "page" : undefined}
         >
           {item.label}
+          {isActive(item.href) && (
+            <span class="absolute inset-x-3 -bottom-px h-px bg-accent" aria-hidden="true"></span>
+          )}
         </a>
       ))}
     </nav>
@@ -29,7 +33,6 @@ const isActive = (href: string) => path === href || path === href + "/";
       <Button href={site.demoUrl} variant="primary">Agende uma demonstração</Button>
     </div>
 
-    <!-- Menu mobile (botao acessivel + JS minimo) -->
     <button
       id="nav-toggle"
       type="button"
@@ -51,7 +54,7 @@ const isActive = (href: string) => path === href || path === href + "/";
     >
       <nav aria-label="Navegação mobile" class="flex flex-col gap-1">
         {nav.map((item) => (
-          <a href={item.href} class="rounded-lg px-3 py-2.5 text-content-muted hover:bg-surface-soft hover:text-white">
+          <a href={item.href} class="rounded-md px-3 py-2.5 text-content-muted hover:bg-surface-soft hover:text-paper">
             {item.label}
           </a>
         ))}

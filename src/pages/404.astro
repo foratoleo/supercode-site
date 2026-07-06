@@ -3,13 +3,23 @@ import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 ---
 <Base title="Página não encontrada" description="A página que você procura não existe ou foi movida.">
-  <section class="section">
-    <div class="container-x flex min-h-[50vh] flex-col items-center justify-center text-center">
-      <span class="eyebrow">Erro 404</span>
-      <h1 class="mt-5 h-display">Página não encontrada.</h1>
-      <p class="mt-4 lead max-w-md">A página que você procura não existe ou foi movida. Vamos te levar de volta ao caminho certo.</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Button href="/" variant="primary">Voltar para a home</Button>
+  <section class="relative overflow-hidden">
+    <div class="bg-graph-fine pointer-events-none absolute inset-0 opacity-50 mask-fade-b" aria-hidden="true"></div>
+    <div class="container-x relative flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
+      <p class="readout text-sm uppercase tracking-[0.2em] text-accent-soft">erro 404 · sinal perdido</p>
+
+      <!-- Flatline: o traço ao vivo virou linha reta -->
+      <svg viewBox="0 0 340 60" class="mt-8 h-14 w-full max-w-md text-surface-line" aria-hidden="true">
+        <line x1="0" y1="30" x2="150" y2="30" stroke="currentColor" stroke-width="2" />
+        <path d="M150 30 h14 l6 -16 l10 32 l8 -22 l6 6 h146" fill="none" stroke="oklch(0.72 0.17 55)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <h1 class="mt-10 h-display">Página não encontrada.</h1>
+      <p class="mt-5 max-w-md text-lg text-content-muted">
+        A rota que você procura não existe ou foi movida. Vamos te levar de volta ao caminho certo.
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <Button href="/" variant="primary" arrow>Voltar para a home</Button>
         <Button href="/contato" variant="secondary">Falar com um especialista</Button>
       </div>
     </div>

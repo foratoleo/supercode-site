@@ -9,11 +9,7 @@ interface Props {
   description?: string;
   ogTitle?: string;
 }
-const {
-  title,
-  description = site.description,
-  ogTitle,
-} = Astro.props;
+const { title, description = site.description, ogTitle } = Astro.props;
 
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -27,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <link rel="canonical" href={canonical} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0B0E14" />
+    <meta name="theme-color" content="#1b1200" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -37,11 +33,16 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle ?? fullTitle} />
     <meta name="twitter:description" content={description} />
+
+    <!-- Liga o motion antes do paint: sem JS, nada fica escondido -->
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-modal focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-ink"
     >
       Pular para o conteúdo
     </a>
@@ -50,5 +51,84 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       <slot />
     </main>
     <Footer />
+
+    <script>
+      // Rede de seguranca: qualquer falha revela tudo (nunca enviar secao em branco)
+      const revealAll = () =>
+        document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
+      try {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Revelacoes ao entrar na viewport
+      const revealables = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+      if (reduce || !("IntersectionObserver" in window)) {
+        revealables.forEach((el) => el.classList.add("is-in"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-in");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -12% 0px", threshold: 0.12 }
+        );
+        revealables.forEach((el) => io.observe(el));
+      }
+
+      // Contadores estilo instrumento (odometro)
+      const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
+      const runCount = (el: HTMLElement) => {
+        const to = parseFloat(el.dataset.countTo || "0");
+        const decimals = parseInt(el.dataset.countDecimals || "0", 10);
+        const prefix = el.dataset.countPrefix || "";
+        const suffix = el.dataset.countSuffix || "";
+        const fmt = (n: number) =>
+          prefix +
+          n.toLocaleString("pt-BR", {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals,
+          }) +
+          suffix;
+        if (reduce) {
+          el.textContent = fmt(to);
+          return;
+        }
+        const dur = 1200;
+        let start = 0;
+        const step = (ts: number) => {
+          if (!start) start = ts;
+          const p = Math.min((ts - start) / dur, 1);
+          el.textContent = fmt(to * easeOut(p));
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = fmt(to);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const counters = Array.from(document.querySelectorAll<HTMLElement>("[data-count-to]"));
+      if (!("IntersectionObserver" in window)) {
+        counters.forEach(runCount);
+      } else {
+        const cio = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                runCount(entry.target as HTMLElement);
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.6 }
+        );
+        counters.forEach((el) => cio.observe(el));
+      }
+      } catch (err) {
+        console.error("[reveal] fallback:", err);
+        revealAll();
+      }
+    </script>
   </body>
 </html>

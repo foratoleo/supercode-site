@@ -3,256 +3,312 @@ import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Faq from "../components/Faq.astro";
-import { site, anchorMetrics } from "../config/site";
+import { site } from "../config/site";
 
 const tools = ["Claude Code", "Cursor", "GitHub Copilot", "Cline", "Continue", "Codex", "Windsurf", "Aider"];
 
+const metrics = [
+  { pre: "até ", to: 85, suf: "%", label: "menos custo com IA", eco: true },
+  { pre: "", to: 200, suf: "+", label: "modelos e provedores", eco: false },
+  { pre: "", to: 1, suf: "", label: "endpoint para tudo", eco: false },
+  { pre: "", to: 100, suf: "%", label: "dos dados sob seu controle", eco: false },
+];
+
 const steps = [
-  {
-    n: "01",
-    t: "Conecte",
-    d: "Ligue seus provedores e chaves — ou use os modelos que nós gerenciamos. Nada de reescrever código.",
-  },
-  {
-    n: "02",
-    t: "Defina",
-    d: "Escolha os modelos por time e por tarefa, quotas de gasto por funcionário e políticas de acesso.",
-  },
-  {
-    n: "03",
-    t: "Economize",
-    d: "Cada requisição é otimizada com cache, compressão e roteamento para custar o mínimo possível.",
-  },
+  { t: "Conecte", d: "Ligue seus provedores e chaves — ou use os modelos que nós gerenciamos. Nada de reescrever código." },
+  { t: "Defina", d: "Modelos por time e por tarefa, quotas de gasto por funcionário e políticas de acesso." },
+  { t: "Economize", d: "Cada requisição é otimizada por cache, compressão e roteamento antes de chegar ao modelo." },
+];
+
+const observ = [
+  ["Custo / requisição", "Gasto e tokens por time e por funcionário, em tempo real."],
+  ["Latência p50 · p95 · p99", "Desempenho e saúde de cada provedor, medidos continuamente."],
+  ["Trilha de auditoria", "Quem usou, qual modelo, quando e quanto custou — tudo registrado."],
+  ["Alertas & webhooks", "Provedor fora do ar, quota estourada e picos de gasto avisados na hora."],
+];
+
+const ledger = [
+  ["Dezenas de chaves, contas e faturas", "Um endpoint, uma fatura, um painel"],
+  ["Ninguém sabe quem gasta o quê", "Custo por funcionário e por time"],
+  ["Cada dev escolhe o modelo (e o custo)", "Modelos e limites definidos por você"],
+  ["Fatura de IA imprevisível", "Até 85% de economia e teto de gasto"],
+  ["Dados espalhados por vários provedores", "Dados sob seu controle e auditáveis"],
 ];
 
 const faq = [
-  {
-    q: "Precisamos trocar as ferramentas do time?",
-    a: "Não. Seu time continua usando Claude Code, Cursor, Copilot ou qualquer cliente compatível com OpenAI — apenas o endpoint muda. Zero reescrita.",
-  },
-  {
-    q: "Para onde vão os dados da minha empresa?",
-    a: "Você escolhe: usar os modelos que nós gerenciamos (com residência de dados no Brasil) ou conectar seus próprios provedores (BYO-LLM). No plano Enterprise, você pode rodar tudo self-hosted.",
-  },
-  {
-    q: "Como funciona a economia de até 85%?",
-    a: "Três alavancas atuam juntas: cache inteligente, compressão de contexto e roteamento por custo. O ganho real depende do seu padrão de uso — mostramos o número no seu próprio ambiente durante a demonstração.",
-  },
-  {
-    q: "É compatível com a LGPD?",
-    a: "Sim. Criptografia de chaves e segredos, trilha de auditoria completa e controle de acesso auditável — os controles técnicos que a LGPD exige, não apenas política declaratória.",
-  },
-  {
-    q: "Como controlo quanto cada pessoa gasta?",
-    a: "Com quotas de gasto em reais por funcionário e por time, chaves virtuais individuais e teto automático, com alertas quando o limite se aproxima.",
-  },
-  {
-    q: "Quanto custa?",
-    a: "Há planos Free, Pro, Team e Enterprise. Fale com um especialista para desenhar o plano ideal para o tamanho e o uso do seu time.",
-  },
+  { q: "Precisamos trocar as ferramentas do time?", a: "Não. Seu time continua usando Claude Code, Cursor, Copilot ou qualquer cliente compatível com OpenAI — apenas o endpoint muda. Zero reescrita." },
+  { q: "Para onde vão os dados da minha empresa?", a: "Você escolhe: usar os modelos que nós gerenciamos (com residência de dados no Brasil) ou conectar seus próprios provedores (BYO-LLM). No plano Enterprise, você pode rodar tudo self-hosted." },
+  { q: "Como funciona a economia de até 85%?", a: "Três alavancas atuam juntas: cache inteligente, compressão de contexto e roteamento por custo. O ganho real depende do seu padrão de uso — mostramos o número no seu próprio ambiente durante a demonstração." },
+  { q: "É compatível com a LGPD?", a: "Sim. Criptografia de chaves e segredos, trilha de auditoria completa e controle de acesso auditável — os controles técnicos que a LGPD exige, não apenas política declaratória." },
+  { q: "Como controlo quanto cada pessoa gasta?", a: "Com quotas de gasto em reais por funcionário e por time, chaves virtuais individuais e teto automático, com alertas quando o limite se aproxima." },
+  { q: "Quanto custa?", a: "Há planos Free, Pro, Team e Enterprise. Fale com um especialista para desenhar o plano ideal para o tamanho e o uso do seu time." },
 ];
+
+// Traço do osciloscópio (determinístico, gerado no build)
+const W = 840, H = 230, mid = 120;
+const pts: string[] = [];
+for (let i = 0; i <= 150; i++) {
+  const x = (i / 150) * W;
+  const y = mid + 42 * Math.sin(i * 0.155) + 18 * Math.sin(i * 0.42 + 1.3) + 8 * Math.sin(i * 0.95 + 0.4);
+  pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+}
+const waveLine = "M " + pts.join(" L ");
+const waveArea = waveLine + ` L ${W} ${H} L 0 ${H} Z`;
 ---
 <Base
   title="Controle e economia de IA para sua empresa"
   ogTitle="Controle total da IA da sua empresa. Até 85% menos custo."
 >
-  <!-- 01 · HERO -->
+  <!-- ═══ HERO ═══ -->
   <section class="relative overflow-hidden">
-    <div class="pointer-events-none absolute inset-0 bg-grid-faint [background-size:26px_26px] opacity-40"></div>
-    <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"></div>
-    <div class="container-x relative grid gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
-      <div class="max-w-xl">
-        <span class="eyebrow">Gateway de IA gerenciado</span>
-        <h1 class="mt-5 h-display">
-          Controle total da IA da sua empresa.
-          <span class="text-economy"> Até 85% menos custo.</span>
+    <div class="bg-graph-fine pointer-events-none absolute inset-0 opacity-70 mask-fade-b" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -top-32 right-[-10%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,oklch(0.70_0.17_55/0.16),transparent)]" aria-hidden="true"></div>
+
+    <div class="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.02fr_0.98fr] lg:py-24">
+      <div>
+        <p class="tag" data-reveal>Gateway de IA gerenciado</p>
+        <h1 class="mt-5 h-display" data-reveal style="--reveal-delay:60ms">
+          Controle total da IA<br class="hidden sm:block" /> da sua empresa.
+          <span class="text-economy">Até 85% menos custo.</span>
         </h1>
-        <p class="mt-6 lead">
+        <p class="mt-6 lead lead-wide" data-reveal style="--reveal-delay:140ms">
           Um único gateway para escolher quais modelos cada time usa, limitar o gasto por
           funcionário e economizar com cache inteligente — sem trocar as ferramentas que seu
           time já usa.
         </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button href={site.demoUrl} variant="primary">Agende uma demonstração</Button>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal style="--reveal-delay:220ms">
+          <Button href={site.demoUrl} variant="primary" arrow>Agende uma demonstração</Button>
           <Button href="#como-funciona" variant="secondary">Ver como funciona</Button>
         </div>
+        <p class="readout mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-content-faint" data-reveal style="--reveal-delay:300ms">
+          <span class="text-content-muted">$</span>
+          <span>export OPENAI_BASE_URL=<span class="text-accent-soft">{site.apiBase}</span></span>
+        </p>
       </div>
 
-      <!-- Diagrama do gateway -->
-      <div class="relative">
-        <div class="card h-full">
-          <div class="flex flex-col items-stretch gap-3 text-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <div class="flex-1 space-y-2">
-              <p class="text-xs uppercase tracking-wider text-content-faint">Suas ferramentas</p>
-              {["Claude Code", "Cursor", "Copilot"].map((x) => (
-                <div class="rounded-lg border border-surface-line bg-ink-700 px-3 py-2 text-content-muted">{x}</div>
-              ))}
+      <!-- Painel de osciloscópio: tráfego ao vivo pelo gateway -->
+      <div class="panel relative overflow-hidden" data-reveal style="--reveal-delay:180ms">
+        <div class="flex items-center justify-between border-b border-surface-line px-5 py-3">
+          <span class="readout text-xs uppercase tracking-[0.16em] text-content-faint">gateway · tráfego</span>
+          <span class="readout flex items-center gap-1.5 text-xs text-economy">
+            <span class="live-dot inline-block h-1.5 w-1.5 rounded-full bg-economy"></span>ao vivo
+          </span>
+        </div>
+        <div class="bg-graph relative">
+          <svg viewBox={`0 0 ${W} ${H}`} class="block h-56 w-full sm:h-64" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="oklch(0.70 0.17 55)" stop-opacity="0.28" />
+                <stop offset="1" stop-color="oklch(0.70 0.17 55)" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d={waveArea} class="wave-area" fill="url(#waveFill)" />
+            <path d={waveLine} class="wave-line" fill="none" stroke="oklch(0.62 0.14 54)" stroke-width="2" stroke-linecap="round" pathLength="1000" />
+            <path d={waveLine} class="wave-scan" fill="none" stroke="oklch(0.84 0.16 62)" stroke-width="2.6" stroke-linecap="round" pathLength="1000" />
+          </svg>
+        </div>
+        <div class="grid grid-cols-3 divide-x divide-surface-line border-t border-surface-line">
+          {[
+            ["req/s", "1.284", false],
+            ["cache hit", "63%", true],
+            ["custo/req", "R$ 0,004", true],
+          ].map(([k, v, eco]) => (
+            <div class="px-4 py-3.5">
+              <p class="readout text-[0.68rem] uppercase tracking-[0.14em] text-content-faint">{k}</p>
+              <p class:list={["readout mt-1 text-lg font-medium", eco ? "text-economy" : "text-paper"]}>{v}</p>
             </div>
-            <div class="mx-auto rotate-90 text-accent sm:rotate-0" aria-hidden="true">→</div>
-            <div class="flex flex-col items-center gap-2">
-              <div class="rounded-xl2 border border-accent/40 bg-accent/10 px-4 py-6 text-center shadow-glow">
-                <img src="/favicon.svg" alt="" width="32" height="32" class="mx-auto h-8 w-8" />
-                <p class="mt-2 text-sm font-semibold text-white">{site.name}</p>
-                <p class="text-xs text-content-faint">roteia · cache · controle</p>
-              </div>
-            </div>
-            <div class="mx-auto rotate-90 text-accent sm:rotate-0" aria-hidden="true">→</div>
-            <div class="flex-1 space-y-2 sm:text-right">
-              <p class="text-xs uppercase tracking-wider text-content-faint">200+ modelos</p>
-              {["OpenAI", "Anthropic", "Google", "+225"].map((x) => (
-                <div class="rounded-lg border border-surface-line bg-ink-700 px-3 py-2 text-content-muted">{x}</div>
-              ))}
-            </div>
-          </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust bar -->
+    <div class="border-t border-surface-line">
+      <div class="container-x flex flex-col items-center gap-4 py-6 sm:flex-row sm:gap-8">
+        <p class="readout shrink-0 text-xs uppercase tracking-[0.14em] text-content-faint">compatível com</p>
+        <div class="mask-fade-x w-full overflow-hidden">
+          <ul class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-content-muted sm:justify-start">
+            {tools.map((t) => <li class="font-medium">{t}</li>)}
+            <li class="text-content-faint">+ qualquer cliente OpenAI-compatível</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02 · TRUST BAR -->
-  <section class="border-y border-surface-line bg-ink-800/50">
-    <div class="container-x py-8">
-      <p class="text-center text-sm text-content-faint">Compatível com as ferramentas que seu time já usa</p>
-      <ul class="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-content-muted">
-        {tools.map((t) => (
-          <li class="text-sm font-medium">{t}</li>
-        ))}
-        <li class="text-sm font-medium text-content-faint">e qualquer cliente OpenAI-compatível</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 03 · MÉTRICAS -->
+  <!-- ═══ MÉTRICAS (leitura de instrumento) ═══ -->
   <section class="section">
     <div class="container-x">
-      <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {anchorMetrics.map((m) => (
-          <div class="card text-center">
-            <dt class="sr-only">{m.label}</dt>
-            <dd>
-              <span class="block text-3xl font-semibold text-white sm:text-4xl">{m.value}</span>
-              <span class="mt-1 block text-sm text-content-muted">{m.label}</span>
-            </dd>
+      <div class="panel grid grid-cols-2 divide-surface-line sm:grid-cols-4 sm:divide-x [&>*:nth-child(-n+2)]:border-b sm:[&>*]:border-b-0 [&>*]:border-surface-line [&>*:nth-child(odd)]:border-r sm:[&>*:nth-child(odd)]:border-r-0" data-reveal>
+        {metrics.map((m) => (
+          <div class="px-6 py-8">
+            <p
+              class:list={["readout text-4xl font-medium tracking-tight sm:text-5xl", m.eco ? "text-economy" : "text-paper"]}
+              data-count-to={m.to}
+              data-count-prefix={m.pre}
+              data-count-suffix={m.suf}
+            >{m.pre}{m.to}{m.suf}</p>
+            <p class="mt-2 text-sm text-content-muted">{m.label}</p>
           </div>
         ))}
-      </dl>
+      </div>
     </div>
   </section>
 
-  <!-- 04 · O QUE É / COMO FUNCIONA -->
+  <!-- ═══ O QUE É / COMO FUNCIONA ═══ -->
   <section id="como-funciona" class="section" aria-labelledby="cf-title">
     <div class="container-x">
-      <div class="mx-auto max-w-2xl text-center">
-        <span class="eyebrow">Como funciona</span>
-        <h2 id="cf-title" class="mt-4 h-section">Uma camada de controle entre seu time e toda a IA que ele consome.</h2>
-        <p class="mt-4 lead">
-          Em vez de dezenas de chaves, contas e faturas espalhadas, seu time aponta para um
-          único gateway. Você decide o que entra, o que sai, quem usa o quê e quanto pode gastar.
+      <div class="max-w-3xl" data-reveal>
+        <p class="tag">Como funciona</p>
+        <h2 id="cf-title" class="mt-4 h-section text-balance">
+          Uma camada de controle entre seu time e toda a IA que ele consome.
+        </h2>
+        <p class="mt-5 max-w-2xl text-lg text-content-muted">
+          Em vez de dezenas de chaves, contas e faturas espalhadas, seu time aponta para um único
+          gateway. Você decide o que entra, o que sai, quem usa o quê e quanto pode gastar.
         </p>
       </div>
-      <ol class="mt-12 grid gap-6 md:grid-cols-3">
-        {steps.map((s) => (
-          <li class="card">
-            <span class="text-sm font-semibold text-accent">{s.n}</span>
-            <h3 class="mt-2 text-xl font-semibold text-white">{s.t}</h3>
+
+      <ol class="mt-14 grid gap-px overflow-hidden rounded-xl2 border border-surface-line bg-surface-line md:grid-cols-3" data-reveal style="--reveal-delay:80ms">
+        {steps.map((s, i) => (
+          <li class="relative bg-ink-800 p-7">
+            <span class="readout text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="mt-3 text-xl font-bold text-paper" style="font-stretch:105%">{s.t}</h3>
             <p class="mt-2 text-content-muted">{s.d}</p>
+            {i < steps.length - 1 && (
+              <span class="absolute right-4 top-8 hidden text-accent/60 md:block" aria-hidden="true">→</span>
+            )}
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- 05 · PILAR ECONOMIA -->
-  <section class="section" aria-labelledby="eco-title">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
-      <div>
-        <span class="eyebrow"><span class="text-economy">●</span> Economia</span>
-        <h2 id="eco-title" class="mt-4 h-section">Corte a fatura de IA em até 85% — sem perder qualidade.</h2>
-        <p class="mt-4 lead">Três alavancas trabalham juntas em cada requisição:</p>
-        <ul class="mt-6 space-y-4">
-          <li class="flex gap-3">
-            <span class="mt-1 text-economy" aria-hidden="true">✓</span>
-            <span><strong class="text-white">Cache inteligente</strong> — conteúdo repetido não é pago duas vezes (provedores dão de 50% a 90% de desconto no que está em cache).</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1 text-economy" aria-hidden="true">✓</span>
-            <span><strong class="text-white">Compressão de contexto</strong> — reduz o tamanho do prompt preservando código, URLs e dados estruturados.</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1 text-economy" aria-hidden="true">✓</span>
-            <span><strong class="text-white">Roteamento por custo</strong> — cada tarefa vai para o modelo mais barato que resolve, com fallback automático.</span>
-          </li>
+  <!-- ═══ ECONOMIA + MEDIDOR ═══ -->
+  <section class="section border-y border-surface-line bg-ink-800/40" aria-labelledby="eco-title">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="tag tag-eco">Economia</p>
+        <h2 id="eco-title" class="mt-4 h-section text-balance">
+          Corte a fatura de IA em até <span class="text-economy">85%</span> — sem perder qualidade.
+        </h2>
+        <p class="mt-5 text-lg text-content-muted">Três alavancas trabalham juntas em cada requisição:</p>
+        <ul class="mt-7 space-y-5">
+          {[
+            ["Cache inteligente", "Conteúdo repetido não é pago duas vezes — provedores dão de 50% a 90% de desconto no que está em cache."],
+            ["Compressão de contexto", "Reduz o tamanho do prompt preservando código, URLs e dados estruturados."],
+            ["Roteamento por custo", "Cada tarefa vai para o modelo mais barato que resolve, com fallback automático."],
+          ].map(([t, d]) => (
+            <li class="flex gap-4">
+              <span class="readout mt-1 shrink-0 text-economy" aria-hidden="true">▸</span>
+              <span><strong class="font-semibold text-paper">{t}</strong> <span class="text-content-muted">— {d}</span></span>
+            </li>
+          ))}
         </ul>
-        <p class="mt-6 text-sm text-content-faint">Economia típica de 40–70% em cargas mistas; até 85% quando cache, compressão e roteamento são combinados.</p>
+        <p class="readout mt-7 text-sm text-content-faint">Economia típica de 40–70% em cargas mistas; até 85% quando cache, compressão e roteamento se combinam.</p>
       </div>
-      <div class="card">
-        <p class="text-sm text-content-muted">Dashboard de economia · exemplo</p>
-        <div class="mt-4 space-y-4">
-          <div class="flex items-end justify-between gap-4">
-            <div>
-              <p class="text-xs text-content-faint">Fatura sem {site.name}</p>
-              <p class="text-2xl font-semibold text-content line-through decoration-content-faint/50">R$ 150k/mês</p>
-            </div>
-            <div class="text-right">
-              <p class="text-xs text-content-faint">Com {site.name}</p>
-              <p class="text-3xl font-semibold text-economy">R$ 60k/mês</p>
-            </div>
+
+      <!-- Medidor analógico de economia -->
+      <div class="panel p-7" data-reveal style="--reveal-delay:100ms">
+        <div class="flex items-center justify-between">
+          <span class="readout text-xs uppercase tracking-[0.16em] text-content-faint">economia no mês</span>
+          <span class="readout text-xs text-economy">−60%</span>
+        </div>
+
+        <div class="relative mx-auto mt-4 w-full max-w-sm" style="aspect-ratio:2/1.12">
+          <svg viewBox="0 0 200 118" class="h-full w-full" role="img" aria-label="Medidor: 60% de economia">
+            <path d="M18 108 A82 82 0 0 1 182 108" fill="none" stroke="oklch(0.315 0.012 255)" stroke-width="12" stroke-linecap="round" />
+            <path d="M18 108 A82 82 0 0 1 182 108" fill="none" stroke="oklch(0.72 0.15 158)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="60 100" class="gauge-arc" />
+            <g class="gauge-needle" style="transform-box: fill-box; transform-origin: 100px 108px;">
+              <line x1="100" y1="108" x2="100" y2="34" stroke="oklch(0.84 0.16 62)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="100" cy="108" r="6" fill="oklch(0.84 0.16 62)" />
+            </g>
+          </svg>
+          <div class="absolute inset-x-0 bottom-0 text-center">
+            <span class="readout text-3xl font-semibold text-economy" data-count-to="60" data-count-suffix="%">60%</span>
           </div>
-          <div class="h-3 w-full overflow-hidden rounded-full bg-ink-700">
-            <div class="h-full w-[40%] rounded-full bg-economy"></div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-surface-line bg-surface-line">
+          <div class="bg-ink-700 px-4 py-3">
+            <p class="readout text-[0.68rem] uppercase tracking-[0.14em] text-content-faint">sem Supercode</p>
+            <p class="readout mt-1 text-lg text-content line-through decoration-content-faint/60">R$ 150k</p>
           </div>
-          <p class="text-sm text-content-muted"><strong class="text-economy">R$ 90k</strong> economizados no mês · <strong class="text-white">60%</strong> de redução</p>
+          <div class="bg-ink-700 px-4 py-3">
+            <p class="readout text-[0.68rem] uppercase tracking-[0.14em] text-content-faint">com Supercode</p>
+            <p class="readout mt-1 text-lg font-semibold text-economy">R$ 60k</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 06 · PILAR CONTROLE -->
+  <!-- ═══ CONTROLE ═══ -->
   <section class="section" aria-labelledby="ctrl-title">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
-      <div class="order-2 lg:order-1 card">
-        <ul class="space-y-3 text-sm">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="order-2 lg:order-1" data-reveal>
+        <div class="panel overflow-hidden">
+          <div class="flex items-center justify-between border-b border-surface-line px-5 py-3">
+            <span class="readout text-xs uppercase tracking-[0.16em] text-content-faint">políticas por time</span>
+            <span class="readout text-xs text-content-faint">R$ / mês</span>
+          </div>
+          <ul class="divide-y divide-surface-line">
+            {[
+              ["Marketing", "GPT-4o mini", "300"],
+              ["Engenharia", "Claude + roteamento", "2.000"],
+              ["Suporte", "Modelo econômico", "500"],
+              ["Dados", "Reasoning + cache", "1.200"],
+            ].map(([team, cfg, val]) => (
+              <li class="flex items-center justify-between gap-4 px-5 py-4">
+                <div>
+                  <p class="font-semibold text-paper">{team}</p>
+                  <p class="readout text-xs text-content-faint">{cfg}</p>
+                </div>
+                <span class="readout text-content-muted">R$ {val}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2" data-reveal style="--reveal-delay:80ms">
+        <p class="tag">Controle & governança</p>
+        <h2 id="ctrl-title" class="mt-4 h-section text-balance">
+          Você decide qual IA cada funcionário usa — e quanto pode gastar.
+        </h2>
+        <ul class="mt-7 space-y-5 text-content-muted">
           {[
-            ["Marketing", "GPT-4o mini · R$ 300/mês"],
-            ["Engenharia", "Claude + roteamento · R$ 2.000/mês"],
-            ["Suporte", "Modelo econômico · R$ 500/mês"],
-          ].map(([team, cfg]) => (
-            <li class="flex items-center justify-between rounded-lg border border-surface-line bg-ink-700 px-4 py-3">
-              <span class="font-medium text-white">{team}</span>
-              <span class="text-content-muted">{cfg}</span>
+            ["Modelos por time e por tarefa", "o modelo caro só para quem realmente precisa."],
+            ["Quotas de gasto em reais", "por funcionário, com teto automático e alertas antes de estourar."],
+            ["Chaves virtuais individuais", "revogue o acesso de qualquer pessoa em um clique."],
+            ["Fim do Shadow AI", "uma alternativa aprovada acaba com o uso de IA fora do controle."],
+          ].map(([t, d]) => (
+            <li class="flex gap-4">
+              <span class="readout mt-1 shrink-0 text-accent" aria-hidden="true">▸</span>
+              <span><strong class="font-semibold text-paper">{t}</strong> — {d}</span>
             </li>
           ))}
-        </ul>
-      </div>
-      <div class="order-1 lg:order-2">
-        <span class="eyebrow">Controle e governança</span>
-        <h2 id="ctrl-title" class="mt-4 h-section">Você decide qual IA cada funcionário pode usar — e quanto pode gastar.</h2>
-        <ul class="mt-6 space-y-4 text-content-muted">
-          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> Modelos liberados <strong class="text-white">por time e por tarefa</strong> (o modelo caro só para quem precisa).</li>
-          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> <strong class="text-white">Quotas de gasto</strong> por funcionário, em reais, com teto automático e alertas.</li>
-          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> <strong class="text-white">Chaves virtuais</strong> por pessoa: revogue o acesso de qualquer um em um clique.</li>
-          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> <strong class="text-white">Sem Shadow AI</strong>: uma alternativa aprovada acaba com o uso de IA fora do controle.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 07 · PILAR LOGS -->
-  <section class="section" aria-labelledby="obs-title">
+  <!-- ═══ OBSERVABILIDADE ═══ -->
+  <section class="section border-y border-surface-line bg-ink-800/40" aria-labelledby="obs-title">
     <div class="container-x">
-      <div class="mx-auto max-w-2xl text-center">
-        <span class="eyebrow">Observabilidade</span>
-        <h2 id="obs-title" class="mt-4 h-section">Cada requisição registrada. Cada centavo rastreado.</h2>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+        <div class="max-w-xl">
+          <p class="tag">Observabilidade</p>
+          <h2 id="obs-title" class="mt-4 h-section text-balance">Cada requisição registrada. Cada centavo rastreado.</h2>
+        </div>
+        <p class="max-w-sm text-content-muted">Visibilidade total de custo e desempenho, com trilha de auditoria pronta para qualquer pergunta de compliance.</p>
       </div>
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          ["Custo por requisição", "Gasto e tokens por time e por funcionário, em tempo real."],
-          ["Latência p50 · p95 · p99", "Desempenho e saúde de cada provedor, monitorados continuamente."],
-          ["Trilha de auditoria", "Quem usou, qual modelo, quando e quanto custou — tudo registrado."],
-          ["Alertas e webhooks", "Avisos de provedor fora do ar, quota estourada e picos de gasto."],
-        ].map(([t, d]) => (
-          <div class="card">
-            <h3 class="text-base font-semibold text-white">{t}</h3>
+
+      <div class="mt-12 grid gap-px overflow-hidden rounded-xl2 border border-surface-line bg-surface-line sm:grid-cols-2 lg:grid-cols-4" data-reveal style="--reveal-delay:80ms">
+        {observ.map(([t, d]) => (
+          <div class="group bg-ink-800 p-6 transition-colors hover:bg-ink-700">
+            <span class="readout inline-block h-1.5 w-1.5 rounded-full bg-accent/70 transition-colors group-hover:bg-accent"></span>
+            <h3 class="mt-4 text-base font-bold text-paper">{t}</h3>
             <p class="mt-2 text-sm text-content-muted">{d}</p>
           </div>
         ))}
@@ -260,24 +316,27 @@ const faq = [
     </div>
   </section>
 
-  <!-- 08 · PILAR SKILLS/MCPs -->
+  <!-- ═══ SKILLS / MCPs (diferencial) ═══ -->
   <section class="section" aria-labelledby="skills-title">
     <div class="container-x">
-      <div class="card relative overflow-hidden">
-        <div class="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent/15 blur-3xl"></div>
-        <div class="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div class="panel relative isolate overflow-hidden" data-reveal>
+        <div class="bg-graph pointer-events-none absolute inset-0 opacity-50 mask-fade-b" aria-hidden="true"></div>
+        <div class="relative grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <span class="eyebrow">Exclusivo</span>
-            <h2 id="skills-title" class="mt-4 h-section">Estenda o gateway com as skills e os MCPs da sua empresa.</h2>
-            <p class="mt-4 lead">
-              Conecte servidores MCP e skills próprios para dar aos seus times acesso controlado
-              às ferramentas internas — tudo passando pela mesma camada de governança, logs e
-              economia.
+            <p class="tag">Só a Supercode faz</p>
+            <h2 id="skills-title" class="mt-4 h-section text-balance">
+              Estenda o gateway com as skills e os MCPs da sua empresa.
+            </h2>
+            <p class="mt-5 max-w-lg text-lg text-content-muted">
+              Conecte servidores MCP e skills próprios para dar aos times acesso controlado às
+              ferramentas internas — tudo pela mesma camada de governança, logs e economia.
             </p>
           </div>
           <ul class="grid gap-3">
             {["MCP servers próprios", "Skills customizadas por time", "Acesso controlado a ferramentas internas", "Mesma governança e auditoria"].map((x) => (
-              <li class="rounded-lg border border-surface-line bg-ink-700 px-4 py-3 text-sm text-content-muted">{x}</li>
+              <li class="panel-inset flex items-center gap-3 px-4 py-3.5 text-sm text-content">
+                <span class="readout text-accent" aria-hidden="true">+</span>{x}
+              </li>
             ))}
           </ul>
         </div>
@@ -285,77 +344,97 @@ const faq = [
     </div>
   </section>
 
-  <!-- 09 · SEGURANÇA -->
+  <!-- ═══ SEGURANÇA ═══ -->
   <section class="section" aria-labelledby="sec-title">
     <div class="container-x">
-      <div class="mx-auto max-w-2xl text-center">
-        <span class="eyebrow">Segurança & Compliance</span>
-        <h2 id="sec-title" class="mt-4 h-section">Feito para passar no crivo de segurança da sua empresa.</h2>
+      <div class="max-w-2xl" data-reveal>
+        <p class="tag">Segurança & compliance</p>
+        <h2 id="sec-title" class="mt-4 h-section text-balance">Feito para passar no crivo de segurança da sua empresa.</h2>
       </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--reveal-delay:60ms">
         {["LGPD", "Criptografia AES-256", "Self-hosted (Enterprise)", "Trilha de auditoria", "SSO & RBAC", "Dados no Brasil"].map((b) => (
-          <span class="rounded-full border border-surface-line bg-surface-soft px-4 py-2 text-sm font-medium text-content">{b}</span>
+          <span class="panel-inset px-4 py-2 text-sm font-medium text-content">{b}</span>
         ))}
       </div>
-      <div class="mt-8 text-center">
-        <Button href="/seguranca" variant="secondary">Ver Central de Segurança</Button>
+      <div class="mt-8" data-reveal style="--reveal-delay:120ms">
+        <Button href="/seguranca" variant="secondary" arrow>Ver a Central de Segurança</Button>
       </div>
     </div>
   </section>
 
-  <!-- 10 · COMPARATIVO -->
-  <section class="section" aria-labelledby="cmp-title">
+  <!-- ═══ ANTES / DEPOIS (ledger) ═══ -->
+  <section class="section border-t border-surface-line" aria-labelledby="cmp-title">
     <div class="container-x max-w-4xl">
-      <h2 id="cmp-title" class="text-center h-section">Antes e depois do {site.name}</h2>
-      <div class="mt-10 overflow-hidden rounded-xl2 border border-surface-line">
-        <table class="w-full text-left text-sm">
-          <thead>
-            <tr class="bg-ink-800">
-              <th scope="col" class="px-5 py-4 font-medium text-content-faint">Sem {site.name}</th>
-              <th scope="col" class="px-5 py-4 font-medium text-white">Com {site.name}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-surface-line">
-            {[
-              ["Dezenas de chaves, contas e faturas", "Um endpoint, uma fatura, um painel"],
-              ["Ninguém sabe quem gasta o quê", "Custo por funcionário e por time"],
-              ["Cada dev escolhe o modelo (e o custo)", "Modelos e limites definidos por você"],
-              ["Fatura de IA imprevisível", "Até 85% de economia e teto de gasto"],
-              ["Dados espalhados por vários provedores", "Dados sob seu controle e auditáveis"],
-            ].map(([a, b]) => (
-              <tr>
-                <td class="px-5 py-4 text-content-muted">{a}</td>
-                <td class="px-5 py-4 text-content"><span class="mr-2 text-economy" aria-hidden="true">✓</span>{b}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <h2 id="cmp-title" class="h-section text-balance" data-reveal>Antes e depois do Supercode.</h2>
+      <div class="mt-10 overflow-hidden rounded-xl2 border border-surface-line" data-reveal style="--reveal-delay:60ms">
+        <div class="grid grid-cols-2 border-b border-surface-line bg-ink-800">
+          <p class="readout px-5 py-3 text-xs uppercase tracking-[0.14em] text-content-faint">sem Supercode</p>
+          <p class="readout border-l border-surface-line px-5 py-3 text-xs uppercase tracking-[0.14em] text-economy">com Supercode</p>
+        </div>
+        <div class="divide-y divide-surface-line">
+          {ledger.map(([a, b]) => (
+            <div class="grid grid-cols-2 text-sm">
+              <p class="px-5 py-4 text-content-muted">{a}</p>
+              <p class="flex gap-2 border-l border-surface-line px-5 py-4 text-content">
+                <span class="text-economy" aria-hidden="true">✓</span>{b}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 11 · INTEGRAÇÃO -->
+  <!-- ═══ INTEGRAÇÃO ═══ -->
   <section class="section" aria-labelledby="int-title">
-    <div class="container-x grid items-center gap-10 lg:grid-cols-2">
-      <div>
-        <span class="eyebrow">Integração</span>
-        <h2 id="int-title" class="mt-4 h-section">Funciona com o que seu time já usa.</h2>
-        <p class="mt-4 lead">
-          Aponte Claude Code, Cursor, Copilot, Cline ou qualquer cliente compatível com OpenAI
-          para um único endpoint. Sem reescrever nada.
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="tag">Integração</p>
+        <h2 id="int-title" class="mt-4 h-section text-balance">Funciona com o que seu time já usa.</h2>
+        <p class="mt-5 max-w-md text-lg text-content-muted">
+          Aponte Claude Code, Cursor, Copilot, Cline ou qualquer cliente compatível com OpenAI para
+          um único endpoint. Sem reescrever nada.
         </p>
       </div>
-      <div class="card">
-        <p class="text-xs uppercase tracking-wider text-content-faint">Uma linha para trocar o endpoint</p>
-        <pre class="mt-3 overflow-x-auto rounded-lg border border-surface-line bg-ink px-4 py-3 text-sm"><code class="text-content-muted">export OPENAI_BASE_URL=<span class="text-economy">{site.apiBase}</span></code></pre>
-        <p class="mt-3 text-sm text-content-muted">O restante da sua configuração continua igual.</p>
+      <div class="panel overflow-hidden" data-reveal style="--reveal-delay:80ms">
+        <div class="flex items-center gap-2 border-b border-surface-line px-4 py-3">
+          <span class="h-3 w-3 rounded-full bg-surface-line"></span>
+          <span class="h-3 w-3 rounded-full bg-surface-line"></span>
+          <span class="h-3 w-3 rounded-full bg-surface-line"></span>
+          <span class="readout ml-2 text-xs text-content-faint">.env</span>
+        </div>
+        <pre class="overflow-x-auto px-5 py-5 text-sm leading-relaxed"><code class="readout text-content-muted"><span class="text-content-faint"># antes</span>
+OPENAI_BASE_URL=<span class="text-content-faint">https://api.openai.com/v1</span>
+
+<span class="text-content-faint"># depois — só o endpoint muda</span>
+OPENAI_BASE_URL=<span class="text-accent-soft">{site.apiBase}</span></code></pre>
       </div>
     </div>
   </section>
 
-  <!-- 12 · FAQ -->
   <Faq items={faq} />
-
-  <!-- 13 · CTA FINAL -->
   <CtaBand />
 </Base>
+
+<style>
+  .wave-line { stroke-dashoffset: 1000; stroke-dasharray: 1000; animation: wave-draw 2.2s cubic-bezier(0.16,1,0.3,1) 0.15s forwards; }
+  .wave-scan { stroke-dasharray: 34 1000; stroke-dashoffset: 1034; animation: wave-sweep 3.8s linear 2s infinite; }
+  .wave-area { opacity: 0; animation: wave-fade 1s ease 1.6s forwards; }
+  .gauge-arc { stroke-dasharray: 0 100; animation: gauge-fill 1.4s cubic-bezier(0.16,1,0.3,1) 0.3s forwards; }
+  .gauge-needle { transform: rotate(-90deg); transform-origin: 100px 108px; animation: gauge-swing 1.5s cubic-bezier(0.16,1,0.3,1) 0.3s forwards; }
+
+  @keyframes wave-draw { to { stroke-dashoffset: 0; } }
+  @keyframes wave-sweep { to { stroke-dashoffset: 0; } }
+  @keyframes wave-fade { to { opacity: 1; } }
+  @keyframes gauge-fill { to { stroke-dasharray: 60 100; } }
+  /* 0% => -90deg, 100% => +90deg ; 60% => +18deg */
+  @keyframes gauge-swing { to { transform: rotate(18deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave-line { stroke-dashoffset: 0; animation: none; }
+    .wave-scan { display: none; }
+    .wave-area { opacity: 1; animation: none; }
+    .gauge-arc { stroke-dasharray: 60 100; animation: none; }
+    .gauge-needle { transform: rotate(18deg); animation: none; }
+  }
+</style>

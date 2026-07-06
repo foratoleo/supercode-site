@@ -10,16 +10,26 @@ interface Props {
 const { title = "Perguntas frequentes", items } = Astro.props;
 ---
 <section class="section" aria-labelledby="faq-title">
-  <div class="container-x max-w-3xl">
-    <h2 id="faq-title" class="h-section text-center">{title}</h2>
-    <div class="mt-10 divide-y divide-surface-line rounded-xl2 border border-surface-line bg-surface/50">
+  <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <div class="lg:sticky lg:top-24 lg:self-start" data-reveal>
+      <p class="tag">FAQ</p>
+      <h2 id="faq-title" class="mt-4 h-section text-balance">{title}</h2>
+      <p class="mt-4 text-content-muted">As objeções mais comuns de quem avalia o gateway — respondidas direto, sem rodeio.</p>
+    </div>
+    <div class="divide-y divide-surface-line border-y border-surface-line" data-reveal style="--reveal-delay:80ms">
       {items.map((item) => (
-        <details class="group px-6 py-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-white">
-            {item.q}
-            <span class="text-content-faint transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+        <details class="group">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-base font-semibold text-paper transition-colors hover:text-accent-soft">
+            <span>{item.q}</span>
+            <span
+              class="relative mt-0.5 h-4 w-4 shrink-0 text-content-faint transition-colors group-open:text-accent"
+              aria-hidden="true"
+            >
+              <span class="absolute left-1/2 top-1/2 h-px w-3.5 -translate-x-1/2 -translate-y-1/2 bg-current"></span>
+              <span class="absolute left-1/2 top-1/2 h-3.5 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-300 ease-out-expo group-open:rotate-90 group-open:scale-0"></span>
+            </span>
           </summary>
-          <p class="mt-3 text-content-muted leading-relaxed">{item.a}</p>
+          <p class="max-w-[62ch] pb-6 leading-relaxed text-content-muted">{item.a}</p>
         </details>
       ))}
     </div>
