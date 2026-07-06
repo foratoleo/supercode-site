@@ -1,0 +1,179 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { site } from "../config/site";
+---
+<Base
+  title="Soluções"
+  description="Economia com FinOps de IA, governança contra o Shadow AI e liberdade multi-modelo sem lock-in — soluções para os desafios de IA da sua empresa."
+  ogTitle={`${site.name} — soluções por dor: economia, governança e multi-modelo`}
+>
+  <!-- 01 · HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 bg-grid-faint [background-size:26px_26px] opacity-40"></div>
+    <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"></div>
+    <div class="container-x relative py-20 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Soluções</span>
+        <h1 class="mt-5 h-display">
+          Uma solução para cada dor que a IA está criando no seu orçamento e na sua governança.
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl lead">
+          Fatura de IA fora de controle, Shadow AI e dependência de um único provedor têm a mesma
+          origem: falta de uma camada única entre o seu time e os modelos que ele usa.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button href={site.demoUrl} variant="primary">Agende uma demonstração</Button>
+          <Button href="#economia" variant="secondary">Ver soluções por dor</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · SOLUÇÃO A · ECONOMIZE COM IA / FINOPS -->
+  <section id="economia" class="section" aria-labelledby="sol-eco-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow"><span class="text-economy">●</span> Economize com IA</span>
+        <h2 id="sol-eco-title" class="mt-4 h-section">A fatura de IA cresce mais rápido do que o orçamento consegue acompanhar.</h2>
+        <div class="mt-6 space-y-5">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">O problema</p>
+            <p class="mt-1 text-content-muted">Cada time escolhe seu próprio modelo, sem visibilidade de custo agregado. O gasto com IA vira surpresa no fechamento do mês.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">A solução</p>
+            <p class="mt-1 text-content-muted">Cache inteligente, compressão de contexto e roteamento por custo atuam juntos em cada requisição, antes dela chegar ao modelo.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">O resultado</p>
+            <p class="mt-1 text-content-muted"><strong class="text-economy">Até 85%</strong> de redução na fatura de IA, com um dashboard de ROI mostrando exatamente quanto foi economizado e onde.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="text-sm text-content-muted">Dashboard de ROI · exemplo</p>
+        <div class="mt-4 space-y-4">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="text-xs text-content-faint">Fatura sem {site.name}</p>
+              <p class="text-2xl font-semibold text-content line-through decoration-content-faint/50">R$ 150k/mês</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-content-faint">Com {site.name}</p>
+              <p class="text-3xl font-semibold text-economy">R$ 60k/mês</p>
+            </div>
+          </div>
+          <div class="h-3 w-full overflow-hidden rounded-full bg-ink-700">
+            <div class="h-full w-[40%] rounded-full bg-economy"></div>
+          </div>
+          <p class="text-sm text-content-muted"><strong class="text-economy">R$ 90k</strong> economizados no mês · <strong class="text-white">60%</strong> de redução</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · SOLUÇÃO B · GOVERNANÇA E FIM DO SHADOW AI -->
+  <section class="section border-y border-surface-line bg-ink-800/50" aria-labelledby="sol-gov-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div class="order-2 card lg:order-1">
+        <p class="text-sm text-content-muted">Sem governança de IA</p>
+        <div class="mt-4 space-y-3">
+          <div class="flex items-center justify-between rounded-lg border border-surface-line bg-ink-700 px-4 py-3 text-sm">
+            <span class="text-content-muted">Adoção de IA à frente da governança</span>
+            <span class="font-semibold text-white">77%</span>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border border-surface-line bg-ink-700 px-4 py-3 text-sm">
+            <span class="text-content-muted">Empresas afetadas por Shadow AI</span>
+            <span class="font-semibold text-white">98%</span>
+          </div>
+          <div class="flex items-center justify-between rounded-lg border border-accent/40 bg-accent/10 px-4 py-3 text-sm">
+            <span class="text-content">Queda no uso não autorizado com alternativa aprovada</span>
+            <span class="font-semibold text-economy">−89%</span>
+          </div>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <span class="eyebrow">Governança e fim do Shadow AI</span>
+        <h2 id="sol-gov-title" class="mt-4 h-section">Ninguém sabe quem está usando qual IA — e com qual dado.</h2>
+        <div class="mt-6 space-y-5">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">O problema</p>
+            <p class="mt-1 text-content-muted">Times usam ferramentas de IA por conta própria, fora do controle da empresa, expondo dados sensíveis sem nenhuma trilha de auditoria.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">A solução</p>
+            <p class="mt-1 text-content-muted">Controle por funcionário com chaves virtuais, políticas de acesso por time e trilha de auditoria completa — os controles técnicos que a LGPD exige.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">O resultado</p>
+            <p class="mt-1 text-content-muted">Uma alternativa aprovada e controlada elimina o uso de IA fora do radar, sem tirar a velocidade do time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · SOLUÇÃO C · MULTI-MODELO SEM LOCK-IN -->
+  <section class="section" aria-labelledby="sol-multi-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow">Multi-modelo sem lock-in</span>
+        <h2 id="sol-multi-title" class="mt-4 h-section">Depender de um único provedor de IA é um risco que sua empresa não precisa correr.</h2>
+        <div class="mt-6 space-y-5">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">O problema</p>
+            <p class="mt-1 text-content-muted">Integrar direto com um provedor prende o código às particularidades da API dele — trocar de modelo depois significa o time reescrever tudo.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">A solução</p>
+            <p class="mt-1 text-content-muted">Um único endpoint compatível com OpenAI para todos os modelos e provedores. Trocar de modelo é mudar um parâmetro, não reescrever a integração.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-content-faint">O resultado</p>
+            <p class="mt-1 text-content-muted"><strong class="text-white">78%</strong> das empresas já usam 2 ou mais famílias de LLM — seu time acompanha essa realidade sem ficar preso a nenhuma delas.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="text-xs uppercase tracking-wider text-content-faint">Um endpoint, qualquer modelo</p>
+        <div class="mt-4 space-y-2">
+          {["OpenAI", "Anthropic", "Google", "+225 modelos e provedores"].map((x) => (
+            <div class="rounded-lg border border-surface-line bg-ink-700 px-4 py-3 text-sm text-content-muted">{x}</div>
+          ))}
+        </div>
+        <pre class="mt-4 overflow-x-auto rounded-lg border border-surface-line bg-ink px-4 py-3 text-sm"><code class="text-content-muted">model: <span class="text-economy">"gpt-4o"</span> → <span class="text-economy">"claude-sonnet"</span></code></pre>
+        <p class="mt-3 text-sm text-content-muted">Sem reescrever a integração — só o parâmetro do modelo muda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · SOLUÇÃO D · SEGURANÇA E COMPLIANCE (BRASIL) -->
+  <section class="section" aria-labelledby="sol-sec-title">
+    <div class="container-x">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Segurança e compliance (Brasil)</span>
+        <h2 id="sol-sec-title" class="mt-4 h-section">Feito para passar no crivo de segurança e para responder à ANPD.</h2>
+        <p class="mt-4 lead">
+          Controles técnicos auditáveis para atender à LGPD — não apenas uma política declaratória
+          no papel.
+        </p>
+      </div>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        {["LGPD", "Criptografia AES-256", "Self-hosted (Enterprise)", "Trilha de auditoria", "SSO & RBAC", "Dados no Brasil"].map((b) => (
+          <span class="rounded-full border border-surface-line bg-surface-soft px-4 py-2 text-sm font-medium text-content">{b}</span>
+        ))}
+      </div>
+      <div class="mt-8 text-center">
+        <Button href="/seguranca" variant="secondary">Ver Central de Segurança</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · CTA FINAL -->
+  <CtaBand
+    title="Encontre a solução certa para a dor da sua empresa."
+    subtitle="Agende uma demonstração e veja economia, governança e multi-modelo funcionando no seu próprio cenário."
+  />
+</Base>

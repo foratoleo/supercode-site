@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary";
+  class?: string;
+  ariaLabel?: string;
+}
+const { href, variant = "primary", class: className = "", ariaLabel } = Astro.props;
+const cls = {
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+}[variant];
+---
+<a href={href} class={`${cls} ${className}`} aria-label={ariaLabel}>
+  <slot />
+</a>

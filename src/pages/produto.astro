@@ -1,0 +1,215 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { site } from "../config/site";
+
+const steps = [
+  {
+    n: "01",
+    t: "Conecte",
+    d: "Ligue seus provedores e chaves — ou use os modelos que nós gerenciamos. Sem reescrever nenhuma integração.",
+  },
+  {
+    n: "02",
+    t: "Defina",
+    d: "Escolha os modelos liberados por time e por tarefa, as quotas de gasto por funcionário e as políticas de acesso.",
+  },
+  {
+    n: "03",
+    t: "Economize",
+    d: "Cada requisição passa por cache, compressão e roteamento por custo antes de chegar ao modelo escolhido.",
+  },
+];
+
+const observabilidade = [
+  ["Custo por requisição", "Gasto e tokens detalhados por time, por funcionário e por modelo, em tempo real."],
+  ["Latência p50 · p95 · p99", "Desempenho e saúde de cada provedor monitorados continuamente, com histórico."],
+  ["Trilha de auditoria", "Quem usou, qual modelo, quando e quanto custou — cada chamada fica registrada."],
+  ["Alertas e webhooks", "Avisos automáticos de provedor fora do ar, quota estourada e picos de gasto."],
+];
+---
+<Base
+  title="Produto"
+  description="Conheça o gateway de IA gerenciado: roteamento inteligente, cache que reduz custo, controle de acesso por funcionário, observabilidade e skills/MCPs próprios."
+  ogTitle={`${site.name} — o gateway de IA gerenciado que controla e economiza`}
+>
+  <!-- 01 · HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 bg-grid-faint [background-size:26px_26px] opacity-40"></div>
+    <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"></div>
+    <div class="container-x relative py-20 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Produto</span>
+        <h1 class="mt-5 h-display">
+          Um gateway de IA gerenciado que roteia, armazena em cache e
+          <span class="text-economy"> controla cada centavo</span>.
+        </h1>
+        <p class="mx-auto mt-6 max-w-xl lead">
+          Conecte seus provedores de IA (ou use os que gerenciamos), defina políticas por time e
+          deixe o gateway otimizar cada requisição — sem trocar as ferramentas que seu time já usa.
+        </p>
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button href={site.demoUrl} variant="primary">Agende uma demonstração</Button>
+          <Button href="#pilares" variant="secondary">Ver os pilares do produto</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · COMO FUNCIONA -->
+  <section id="como-funciona" class="section border-y border-surface-line bg-ink-800/50" aria-labelledby="cf-title">
+    <div class="container-x">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="cf-title" class="mt-4 h-section">Três passos entre o seu time e toda a IA que ele consome.</h2>
+      </div>
+      <ol class="mt-12 grid gap-6 md:grid-cols-3">
+        {steps.map((s) => (
+          <li class="card">
+            <span class="text-sm font-semibold text-accent">{s.n}</span>
+            <h3 class="mt-2 text-xl font-semibold text-white">{s.t}</h3>
+            <p class="mt-2 text-content-muted">{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 · PILAR 1 · ROTEAMENTO INTELIGENTE + CACHE -->
+  <section id="pilares" class="section" aria-labelledby="eco-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow"><span class="text-economy">●</span> Economia</span>
+        <h2 id="eco-title" class="mt-4 h-section">Roteamento inteligente e cache que cortam a fatura em até 85%.</h2>
+        <p class="mt-4 lead">
+          Nenhuma requisição sai direto para o modelo mais caro. Antes disso, ela passa por três
+          camadas de otimização:
+        </p>
+        <ul class="mt-6 space-y-4">
+          <li class="flex gap-3">
+            <span class="mt-1 text-economy" aria-hidden="true">✓</span>
+            <span><strong class="text-white">Cache inteligente</strong> — conteúdo repetido não é pago duas vezes; provedores dão de 50% a 90% de desconto no que já está em cache.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1 text-economy" aria-hidden="true">✓</span>
+            <span><strong class="text-white">Compressão de contexto</strong> — reduz o tamanho do prompt preservando código, URLs e dados estruturados.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1 text-economy" aria-hidden="true">✓</span>
+            <span><strong class="text-white">Roteamento por custo</strong> — cada tarefa vai para o modelo mais barato que resolve o problema.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1 text-economy" aria-hidden="true">✓</span>
+            <span><strong class="text-white">Fallback automático</strong> — se um provedor cai ou fica lento, a requisição segue para o próximo modelo elegível, sem erro visível para o time.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="text-sm text-content-muted">Como uma requisição é otimizada</p>
+        <ol class="mt-4 space-y-3 text-sm">
+          <li class="flex items-center justify-between rounded-lg border border-surface-line bg-ink-700 px-4 py-3">
+            <span class="text-content-muted">1. Chegou requisição</span>
+            <span class="text-content-faint">100% do custo</span>
+          </li>
+          <li class="flex items-center justify-between rounded-lg border border-surface-line bg-ink-700 px-4 py-3">
+            <span class="text-content-muted">2. Cache reaproveita contexto</span>
+            <span class="text-economy">−50% a −90%</span>
+          </li>
+          <li class="flex items-center justify-between rounded-lg border border-surface-line bg-ink-700 px-4 py-3">
+            <span class="text-content-muted">3. Compressão reduz o prompt</span>
+            <span class="text-economy">−2x a −20x tokens</span>
+          </li>
+          <li class="flex items-center justify-between rounded-lg border border-accent/40 bg-accent/10 px-4 py-3">
+            <span class="font-medium text-white">4. Roteamento escolhe o modelo mais barato</span>
+            <span class="font-semibold text-economy">até 85% menos</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · PILAR 2 · CONTROLE E GOVERNANÇA -->
+  <section class="section" aria-labelledby="ctrl-title">
+    <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+      <div class="order-2 card lg:order-1">
+        <ul class="space-y-3 text-sm">
+          {[
+            ["Marketing", "GPT-4o mini · R$ 300/mês"],
+            ["Engenharia", "Claude + roteamento · R$ 2.000/mês"],
+            ["Suporte", "Modelo econômico · R$ 500/mês"],
+          ].map(([team, cfg]) => (
+            <li class="flex items-center justify-between rounded-lg border border-surface-line bg-ink-700 px-4 py-3">
+              <span class="font-medium text-white">{team}</span>
+              <span class="text-content-muted">{cfg}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-4 text-sm text-content-faint">Exemplo de política por time — ajustável a qualquer momento.</p>
+      </div>
+      <div class="order-1 lg:order-2">
+        <span class="eyebrow">Controle e governança</span>
+        <h2 id="ctrl-title" class="mt-4 h-section">Você decide qual IA cada funcionário pode usar — e quanto pode gastar.</h2>
+        <ul class="mt-6 space-y-4 text-content-muted">
+          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> Modelos liberados <strong class="text-white">por time e por tarefa</strong>: o modelo caro só para quem realmente precisa.</li>
+          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> <strong class="text-white">Quotas de gasto em reais</strong> por funcionário e por time, com teto automático e alertas antes de estourar.</li>
+          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> <strong class="text-white">Chaves virtuais</strong> individuais: revogue o acesso de qualquer pessoa em um clique, sem afetar o restante do time.</li>
+          <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">→</span> <strong class="text-white">Fim do Shadow AI</strong>: com uma alternativa aprovada e controlada, o time deixa de usar IA fora do radar da empresa.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · PILAR 3 · OBSERVABILIDADE -->
+  <section class="section" aria-labelledby="obs-title">
+    <div class="container-x">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Observabilidade</span>
+        <h2 id="obs-title" class="mt-4 h-section">Cada requisição registrada. Cada centavo rastreado.</h2>
+        <p class="mt-4 lead">
+          Visibilidade completa de custo e desempenho, com trilha de auditoria pronta para
+          responder qualquer pergunta de compliance.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {observabilidade.map(([t, d]) => (
+          <div class="card">
+            <h3 class="text-base font-semibold text-white">{t}</h3>
+            <p class="mt-2 text-sm text-content-muted">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · PILAR 4 · SKILLS E MCPs PRÓPRIOS -->
+  <section class="section" aria-labelledby="skills-title">
+    <div class="container-x">
+      <div class="card relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-accent/15 blur-3xl"></div>
+        <div class="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <span class="eyebrow">Exclusivo</span>
+            <h2 id="skills-title" class="mt-4 h-section">Estenda o gateway com as skills e os MCPs da sua empresa.</h2>
+            <p class="mt-4 lead">
+              Conecte servidores MCP e skills próprios para dar aos seus times acesso controlado
+              às ferramentas internas — tudo passando pela mesma camada de governança, logs e
+              economia que já protege o resto da operação de IA.
+            </p>
+          </div>
+          <ul class="grid gap-3">
+            {["MCP servers próprios", "Skills customizadas por time", "Acesso controlado a ferramentas internas", "Mesma governança e auditoria do gateway"].map((x) => (
+              <li class="rounded-lg border border-surface-line bg-ink-700 px-4 py-3 text-sm text-content-muted">{x}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · CTA FINAL -->
+  <CtaBand
+    title="Veja o produto funcionando com o seu próprio cenário."
+    subtitle="Agende uma demonstração e receba uma estimativa de economia e um plano de governança para o seu time."
+  />
+</Base>

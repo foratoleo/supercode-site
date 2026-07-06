@@ -1,0 +1,165 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Faq from "../components/Faq.astro";
+import { site } from "../config/site";
+
+const teamSizes = [
+  "1–10 pessoas",
+  "11–50 pessoas",
+  "51–200 pessoas",
+  "201–1.000 pessoas",
+  "Mais de 1.000 pessoas",
+];
+
+const faq = [
+  {
+    q: "Preciso assinar contrato antes de ver a demonstração?",
+    a: "Não. A demonstração é gratuita e sem compromisso — você só assina depois de validar o cenário de economia e controle para o seu time.",
+  },
+  {
+    q: "Quem deveria participar da conversa?",
+    a: "Recomendamos incluir alguém de engenharia ou infraestrutura e alguém responsável pelo orçamento de IA, já que mostramos economia e controle lado a lado.",
+  },
+  {
+    q: "Meus dados de contato ficam seguros?",
+    a: "Sim. As informações deste formulário são tratadas em conformidade com a LGPD e usadas apenas para retornar o seu contato.",
+  },
+  {
+    q: "Não sou Enterprise, faz sentido para o meu time?",
+    a: "Faz. Há planos Free, Pro e Team além do Enterprise — a demonstração ajuda a indicar o melhor encaixe para o tamanho do seu time.",
+  },
+];
+
+const labelClass = "block text-sm font-medium text-content";
+const fieldClass =
+  "mt-2 w-full rounded-lg border border-surface-line bg-ink-700 px-4 py-3 text-content placeholder:text-content-faint focus:border-accent/60 focus:outline-none";
+---
+<Base
+  title="Contato"
+  description="Agende uma demonstração e receba uma estimativa de economia no seu próprio cenário. Resposta em 1 dia útil, em conformidade com a LGPD."
+  ogTitle={`Agende uma demonstração do ${site.name}`}
+>
+  <!-- 01 · HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 bg-grid-faint [background-size:26px_26px] opacity-40"></div>
+    <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"></div>
+    <div class="container-x relative py-16 lg:py-20">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Demonstração personalizada</span>
+        <h1 class="mt-5 h-display">Agende uma demonstração</h1>
+        <p class="mt-6 lead">
+          Preencha o formulário abaixo e receba uma estimativa de economia no seu próprio cenário —
+          sem compromisso.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · FORMULÁRIO + CONTATO ALTERNATIVO -->
+  <section class="section pt-0">
+    <div class="container-x grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+      <div class="card">
+        <!--
+          Endpoint de envio: placeholder (action="#").
+          Conectar a um CRM, webhook ou serviço de e-mail transacional antes de publicar em produção.
+        -->
+        <form method="POST" action="#" class="space-y-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="nome" class={labelClass}>Nome <span aria-hidden="true">*</span></label>
+              <input
+                id="nome"
+                name="nome"
+                type="text"
+                required
+                aria-required="true"
+                autocomplete="name"
+                class={fieldClass}
+                placeholder="Seu nome completo"
+              />
+            </div>
+            <div>
+              <label for="email" class={labelClass}>E-mail corporativo <span aria-hidden="true">*</span></label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                aria-required="true"
+                autocomplete="email"
+                class={fieldClass}
+                placeholder="voce@suaempresa.com.br"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="empresa" class={labelClass}>Empresa <span aria-hidden="true">*</span></label>
+              <input
+                id="empresa"
+                name="empresa"
+                type="text"
+                required
+                aria-required="true"
+                autocomplete="organization"
+                class={fieldClass}
+                placeholder="Nome da sua empresa"
+              />
+            </div>
+            <div>
+              <label for="cargo" class={labelClass}>Cargo</label>
+              <input
+                id="cargo"
+                name="cargo"
+                type="text"
+                autocomplete="organization-title"
+                class={fieldClass}
+                placeholder="Ex.: CTO, Head de Engenharia"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="tamanho-time" class={labelClass}>Tamanho do time</label>
+            <select id="tamanho-time" name="tamanho_time" class={fieldClass}>
+              <option value="">Selecione uma faixa</option>
+              {teamSizes.map((size) => (
+                <option value={size}>{size}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label for="mensagem" class={labelClass}>Mensagem</label>
+            <textarea
+              id="mensagem"
+              name="mensagem"
+              rows="4"
+              class={fieldClass}
+              placeholder="Conte um pouco sobre o seu cenário de uso de IA hoje."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary w-full sm:w-auto">Enviar solicitação</button>
+        </form>
+      </div>
+
+      <div class="space-y-6">
+        <div class="card">
+          <h2 class="text-lg font-semibold text-white">Prefere falar direto?</h2>
+          <p class="mt-2 text-sm text-content-muted">Escolha o canal mais rápido para o seu time.</p>
+          <div class="mt-5 flex flex-col gap-3">
+            <Button href={`mailto:${site.email}`} variant="secondary">Enviar e-mail</Button>
+            <Button href={site.whatsapp} variant="secondary">Falar no WhatsApp</Button>
+          </div>
+        </div>
+        <p class="text-sm text-content-faint">Resposta em 1 dia útil · em conformidade com a LGPD.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · FAQ -->
+  <Faq title="Antes de conversar" items={faq} />
+</Base>

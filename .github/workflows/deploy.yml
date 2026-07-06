@@ -1,0 +1,45 @@
+name: Build e Deploy (VPS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build estático (Astro)
+        run: npm run build
+
+      - name: Carregar chave SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Publicar dist/ na VPS via rsync
+        run: |
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=accept-new" \
+            dist/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/"
+
+# Secrets necessários no repositório (Settings > Secrets and variables > Actions):
+#   SSH_HOST         IP ou host da VPS (a mesma do codejato.tn1.top)
+#   SSH_USER         usuário SSH de deploy
+#   SSH_PRIVATE_KEY  chave privada com acesso à VPS
+#   SSH_PORT         (opcional) porta SSH; padrão 22
+#   DEPLOY_PATH      web root servido pelo nginx (ex.: /var/www/supercode)

@@ -1,0 +1,130 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const badges = [
+  "LGPD",
+  "Criptografia AES-256",
+  "Self-hosted (Enterprise)",
+  "Trilha de auditoria",
+  "SSO & RBAC",
+  "Dados no Brasil",
+];
+
+const pillars = [
+  {
+    title: "LGPD: controle técnico auditável, não apenas política",
+    body: "A ANPD é hoje uma agência independente, com poderes ampliados de fiscalização, e colocou a inteligência artificial como prioridade explícita de supervisão. Política escrita deixou de ser suficiente: o padrão mínimo esperado passou a ser o controle técnico documentado — criptografia, segmentação de acesso e trilha de auditoria completa. Cada um desses controles existe de fato na plataforma, não apenas em contrato.",
+  },
+  {
+    title: "Criptografia de chaves e segredos, zero telemetria",
+    body: "Chaves de API, segredos e credenciais ficam criptografados em repouso (AES-256) e nunca aparecem em texto puro em logs, variáveis de ambiente ou telas de configuração. Nenhum prompt, resposta ou dado de uso é compartilhado com terceiros para treinamento de modelo ou analytics externos.",
+  },
+  {
+    title: "Residência de dados no Brasil",
+    body: "No modo gerenciado, prompts, respostas e logs permanecem armazenados em território nacional. Isso reduz a complexidade jurídica de transferência internacional de dados e facilita a resposta a auditorias e solicitações da ANPD.",
+  },
+  {
+    title: "Self-hosted: soberania total dos dados (Enterprise)",
+    body: "Para empresas sob exigências regulatórias mais rígidas, o plano Enterprise permite rodar a plataforma inteiramente dentro do seu próprio perímetro de infraestrutura. Os dados nunca saem do ambiente que você controla — e a legislação aplicável é definida pela sua empresa, não por um provedor terceiro.",
+  },
+  {
+    title: "SSO, RBAC e chaves virtuais por time",
+    body: "Integração com os provedores de identidade que sua empresa já usa, controle de acesso baseado em papéis (RBAC) e chaves virtuais individuais por pessoa ou por time, cada uma com orçamento e permissões próprias. Revogue o acesso de qualquer colaborador em um clique, sem afetar o restante da equipe.",
+  },
+  {
+    title: "Trilha de auditoria imutável",
+    body: "Cada requisição, cada modelo usado e cada alteração administrativa fica registrada de forma imutável — quem fez, quando e quanto custou. É a base técnica que a conformidade de dados no Brasil passa a exigir explicitamente e que qualquer processo de aprovação de fornecedor vai pedir.",
+  },
+];
+
+const frameworks = [
+  {
+    name: "ISO/IEC 42001",
+    desc: "Nossos controles de governança, documentação de ciclo de vida e trilha de auditoria seguem os princípios da norma internacional de gestão de IA responsável.",
+  },
+  {
+    name: "NIST AI RMF",
+    desc: "Estruturamos a plataforma em torno das quatro funções do framework — Governar, Mapear, Medir e Gerenciar — como vocabulário comum com a área de segurança da sua empresa.",
+  },
+  {
+    name: "EU AI Act",
+    desc: "Acompanhamos os princípios de transparência e responsabilização do EU AI Act, mesmo fora da jurisdição europeia, como referência de maturidade.",
+  },
+];
+---
+<Base
+  title="Segurança"
+  description="LGPD, criptografia AES-256, residência de dados no Brasil, opção self-hosted, SSO, RBAC e trilha de auditoria. Segurança pronta para o crivo da sua empresa."
+  ogTitle="Segurança e conformidade para IA corporativa"
+>
+  <!-- 01 · HERO -->
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 bg-grid-faint [background-size:26px_26px] opacity-40"></div>
+    <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"></div>
+    <div class="container-x relative py-20 lg:py-28">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Segurança & Compliance</span>
+        <h1 class="mt-5 h-display">Feito para passar no crivo de segurança da sua empresa</h1>
+        <p class="mt-6 lead">
+          Trilha de auditoria completa, criptografia de ponta a ponta e controle de acesso granular —
+          os controles técnicos que a conformidade de dados no Brasil exige, não apenas política declaratória.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · BADGES -->
+  <section class="pb-6">
+    <div class="container-x">
+      <div class="flex flex-wrap justify-center gap-3">
+        {badges.map((b) => (
+          <span class="rounded-full border border-surface-line bg-surface-soft px-4 py-2 text-sm font-medium text-content">{b}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · PILARES -->
+  <section class="section" aria-labelledby="pilares-title">
+    <div class="container-x">
+      <h2 id="pilares-title" class="sr-only">Pilares de segurança e conformidade</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {pillars.map((p) => (
+          <div class="card">
+            <h3 class="text-lg font-semibold text-white">{p.title}</h3>
+            <p class="mt-3 text-content-muted leading-relaxed">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · FRAMEWORKS -->
+  <section class="section border-t border-surface-line" aria-labelledby="fw-title">
+    <div class="container-x">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Padrões internacionais</span>
+        <h2 id="fw-title" class="mt-4 h-section">Alinhado aos frameworks que sua área de segurança já reconhece</h2>
+        <p class="mt-4 lead">
+          Não declaramos certificação formal nesses padrões — usamos seus princípios como referência de
+          maturidade e como vocabulário comum com a área de segurança e compliance da sua empresa.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-3">
+        {frameworks.map((f) => (
+          <div class="card text-center">
+            <h3 class="text-base font-semibold text-white">{f.name}</h3>
+            <p class="mt-2 text-sm text-content-muted">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · CTA FINAL -->
+  <CtaBand
+    title="Leve estas respostas para a sua área de segurança."
+    subtitle="Agende uma demonstração e receba a documentação técnica para o processo de aprovação de fornecedor."
+  />
+</Base>

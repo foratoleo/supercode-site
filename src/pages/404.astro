@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+---
+<Base title="Página não encontrada" description="A página que você procura não existe ou foi movida.">
+  <section class="section">
+    <div class="container-x flex min-h-[50vh] flex-col items-center justify-center text-center">
+      <span class="eyebrow">Erro 404</span>
+      <h1 class="mt-5 h-display">Página não encontrada.</h1>
+      <p class="mt-4 lead max-w-md">A página que você procura não existe ou foi movida. Vamos te levar de volta ao caminho certo.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <Button href="/" variant="primary">Voltar para a home</Button>
+        <Button href="/contato" variant="secondary">Falar com um especialista</Button>
+      </div>
+    </div>
+  </section>
+</Base>
