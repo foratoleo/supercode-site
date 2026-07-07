@@ -64,7 +64,7 @@ const waveArea = waveLine + ` L ${W} ${H} L 0 ${H} Z`;
     <div class="bg-graph-fine pointer-events-none absolute inset-0 opacity-70 mask-fade-b" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -top-32 right-[-10%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,oklch(0.70_0.17_55/0.16),transparent)]" aria-hidden="true"></div>
 
-    <div class="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.02fr_0.98fr] lg:py-24">
+    <div class="container-x relative grid items-center gap-14 py-14 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
       <div>
         <p class="tag" data-reveal>Gateway de IA gerenciado</p>
         <h1 class="mt-5 h-display" data-reveal style="--reveal-delay:60ms">
@@ -103,8 +103,8 @@ const waveArea = waveLine + ` L ${W} ${H} L 0 ${H} Z`;
               </linearGradient>
             </defs>
             <path d={waveArea} class="wave-area" fill="url(#waveFill)" />
-            <path d={waveLine} class="wave-line" fill="none" stroke="oklch(0.62 0.14 54)" stroke-width="2" stroke-linecap="round" pathLength="1000" />
-            <path d={waveLine} class="wave-scan" fill="none" stroke="oklch(0.84 0.16 62)" stroke-width="2.6" stroke-linecap="round" pathLength="1000" />
+            <path d={waveLine} class="wave-line" fill="none" stroke="oklch(0.66 0.15 54)" stroke-width="2.4" stroke-linecap="round" pathLength="1000" />
+            <path d={waveLine} class="wave-scan" fill="none" stroke="oklch(0.87 0.17 62)" stroke-width="3.4" stroke-linecap="round" pathLength="1000" />
           </svg>
         </div>
         <div class="grid grid-cols-3 divide-x divide-surface-line border-t border-surface-line">
@@ -141,14 +141,14 @@ const waveArea = waveLine + ` L ${W} ${H} L 0 ${H} Z`;
     <div class="container-x">
       <div class="panel grid grid-cols-2 divide-surface-line sm:grid-cols-4 sm:divide-x [&>*:nth-child(-n+2)]:border-b sm:[&>*]:border-b-0 [&>*]:border-surface-line [&>*:nth-child(odd)]:border-r sm:[&>*:nth-child(odd)]:border-r-0" data-reveal>
         {metrics.map((m) => (
-          <div class="px-6 py-8">
+          <div class="px-6 py-9 sm:py-10">
             <p
-              class:list={["readout text-4xl font-medium tracking-tight sm:text-5xl", m.eco ? "text-economy" : "text-paper"]}
+              class:list={["readout text-[2.75rem] font-semibold leading-none tracking-tight sm:text-6xl", m.eco ? "text-economy" : "text-paper"]}
               data-count-to={m.to}
               data-count-prefix={m.pre}
               data-count-suffix={m.suf}
             >{m.pre}{m.to}{m.suf}</p>
-            <p class="mt-2 text-sm text-content-muted">{m.label}</p>
+            <p class="mt-3 text-sm text-content-muted">{m.label}</p>
           </div>
         ))}
       </div>

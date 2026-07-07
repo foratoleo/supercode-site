@@ -93,11 +93,11 @@
   /* ---- Tipografia ---- */
   .h-display {
     font-family: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-    font-weight: 800;
-    font-stretch: 115%;
-    letter-spacing: -0.03em;
-    line-height: 0.98;
-    font-size: clamp(2.6rem, 6vw + 0.5rem, 5.1rem);
+    font-weight: 860;
+    font-stretch: 122%;
+    letter-spacing: -0.035em;
+    line-height: 0.93;
+    font-size: clamp(2.6rem, 5.4vw + 0.5rem, 5.25rem);
   }
 
   .h-section {
@@ -154,6 +154,15 @@
   }
   .btn-ghost {
     @apply btn text-content-muted hover:text-paper;
+  }
+  /* Botoes sobre a superficie ambar (secao drenched) */
+  .btn-onsignal {
+    @apply btn bg-ink text-paper hover:bg-ink-800;
+    font-weight: 700;
+  }
+  .btn-onsignal-outline {
+    @apply btn border border-ink/30 text-ink hover:bg-ink/10;
+    font-weight: 700;
   }
 
   /* ---- Painel: superficie com filete e brilho superior sutil ---- */
