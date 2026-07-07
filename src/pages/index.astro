@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Button from "../components/Button.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Faq from "../components/Faq.astro";
+import SavingsCalculator from "../components/SavingsCalculator.astro";
 import { site } from "../config/site";
 
 const tools = ["Claude Code", "Cursor", "GitHub Copilot", "Cline", "Continue", "Codex", "Windsurf", "Aider"];
@@ -184,61 +185,126 @@ const waveArea = waveLine + ` L ${W} ${H} L 0 ${H} Z`;
     </div>
   </section>
 
-  <!-- ═══ ECONOMIA + MEDIDOR ═══ -->
+  <!-- ═══ ECONOMIA · CALCULADORA + ALAVANCAS ═══ -->
   <section class="section border-y border-surface-line bg-ink-800/40" aria-labelledby="eco-title">
-    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
-      <div data-reveal>
+    <div class="container-x">
+      <div class="max-w-3xl" data-reveal>
         <p class="tag tag-eco">Economia</p>
         <h2 id="eco-title" class="mt-4 h-section text-balance">
           Corte a fatura de IA em até <span class="text-economy">85%</span> — sem perder qualidade.
         </h2>
-        <p class="mt-5 text-lg text-content-muted">Três alavancas trabalham juntas em cada requisição:</p>
-        <ul class="mt-7 space-y-5">
-          {[
-            ["Cache inteligente", "Conteúdo repetido não é pago duas vezes — provedores dão de 50% a 90% de desconto no que está em cache."],
-            ["Compressão de contexto", "Reduz o tamanho do prompt preservando código, URLs e dados estruturados."],
-            ["Roteamento por custo", "Cada tarefa vai para o modelo mais barato que resolve, com fallback automático."],
-          ].map(([t, d]) => (
-            <li class="flex gap-4">
-              <span class="readout mt-1 shrink-0 text-economy" aria-hidden="true">▸</span>
-              <span><strong class="font-semibold text-paper">{t}</strong> <span class="text-content-muted">— {d}</span></span>
-            </li>
-          ))}
-        </ul>
-        <p class="readout mt-7 text-sm text-content-faint">Economia típica de 40–70% em cargas mistas; até 85% quando cache, compressão e roteamento se combinam.</p>
+        <p class="mt-5 max-w-2xl text-lg text-content-muted">
+          Não é um número de marketing. Três alavancas atuam juntas em cada requisição — e você
+          estima o ganho com o seu próprio gasto antes de qualquer conversa.
+        </p>
       </div>
 
-      <!-- Medidor analógico de economia -->
-      <div class="panel p-7" data-reveal style="--reveal-delay:100ms">
-        <div class="flex items-center justify-between">
-          <span class="readout text-xs uppercase tracking-[0.16em] text-content-faint">economia no mês</span>
-          <span class="readout text-xs text-economy">−60%</span>
-        </div>
+      <div class="mt-12" data-reveal style="--reveal-delay:80ms">
+        <SavingsCalculator />
+      </div>
 
-        <div class="relative mx-auto mt-4 w-full max-w-sm" style="aspect-ratio:2/1.12">
-          <svg viewBox="0 0 200 118" class="h-full w-full" role="img" aria-label="Medidor: 60% de economia">
-            <path d="M18 108 A82 82 0 0 1 182 108" fill="none" stroke="oklch(0.315 0.012 255)" stroke-width="12" stroke-linecap="round" />
-            <path d="M18 108 A82 82 0 0 1 182 108" fill="none" stroke="oklch(0.72 0.15 158)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="60 100" class="gauge-arc" />
-            <g class="gauge-needle" style="transform-box: fill-box; transform-origin: 100px 108px;">
-              <line x1="100" y1="108" x2="100" y2="34" stroke="oklch(0.84 0.16 62)" stroke-width="3" stroke-linecap="round" />
-              <circle cx="100" cy="108" r="6" fill="oklch(0.84 0.16 62)" />
-            </g>
-          </svg>
-          <div class="absolute inset-x-0 bottom-0 text-center">
-            <span class="readout text-3xl font-semibold text-economy" data-count-to="60" data-count-suffix="%">60%</span>
+      <!-- As 3 alavancas, decompostas -->
+      <div class="mt-8 grid gap-px overflow-hidden rounded-xl2 border border-surface-line bg-surface-line md:grid-cols-3" data-reveal style="--reveal-delay:140ms">
+        {[
+          ["Cache inteligente", "Conteúdo repetido não é pago duas vezes — provedores descontam de 50% a 90% no que já está em cache.", "−50% a −90% no repetido"],
+          ["Roteamento por custo", "Cada tarefa vai para o modelo mais barato que resolve, com fallback automático se um provedor cai.", "tarefa simples, modelo barato"],
+          ["Compressão de contexto", "Reduz o tamanho do prompt preservando código, URLs e dados estruturados. Sempre ligada.", "menos tokens, mesma resposta"],
+        ].map(([t, dsc, chip]) => (
+          <div class="bg-ink-800 p-6">
+            <h3 class="text-base font-bold text-paper">{t}</h3>
+            <p class="mt-2 text-sm text-content-muted">{dsc}</p>
+            <p class="readout mt-4 inline-flex rounded-md bg-economy/10 px-2.5 py-1 text-xs font-medium text-economy">{chip}</p>
           </div>
-        </div>
+        ))}
+      </div>
 
-        <div class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-surface-line bg-surface-line">
-          <div class="bg-ink-700 px-4 py-3">
-            <p class="readout text-[0.68rem] uppercase tracking-[0.14em] text-content-faint">sem Supercode</p>
-            <p class="readout mt-1 text-lg text-content line-through decoration-content-faint/60">R$ 150k</p>
+      <p class="readout mt-6 max-w-2xl text-sm text-content-faint" data-reveal>
+        Resultado típico de <span class="text-content-muted">40% a 70%</span> em cargas mistas; a faixa de
+        <span class="text-content-muted"> 85%</span> aparece quando o tráfego é altamente repetitivo. Números conservadores, medidos no seu ambiente.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ PROVA · COMPRESSÃO ACONTECENDO ═══ -->
+  <section class="section" aria-labelledby="comp-title">
+    <div class="container-x">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+        <div class="max-w-xl">
+          <p class="tag tag-eco">Prova</p>
+          <h2 id="comp-title" class="mt-4 h-section text-balance">Veja a compressão acontecer.</h2>
+        </div>
+        <p class="max-w-sm text-content-muted">
+          A mesma resposta, com uma fração dos tokens. O que o modelo entende continua idêntico — só o
+          que você paga muda.
+        </p>
+      </div>
+
+      <div class="mt-10 panel overflow-hidden" data-reveal style="--reveal-delay:80ms">
+        <div class="grid md:grid-cols-2 md:divide-x md:divide-surface-line">
+          <div class="p-6 sm:p-7">
+            <p class="readout text-xs uppercase tracking-[0.16em] text-content-faint">antes · prompt integral</p>
+            <p class="mt-4 text-sm leading-relaxed text-content-muted">
+              O motivo de o seu componente renderizar de novo é que você provavelmente está criando uma
+              nova referência de objeto a cada ciclo de renderização. Ao passar um objeto inline como prop,
+              a comparação rasa do React o entende como um objeto diferente toda vez, o que dispara uma nova
+              renderização. Eu recomendaria usar o useMemo para memorizar o objeto.
+            </p>
           </div>
-          <div class="bg-ink-700 px-4 py-3">
-            <p class="readout text-[0.68rem] uppercase tracking-[0.14em] text-content-faint">com Supercode</p>
-            <p class="readout mt-1 text-lg font-semibold text-economy">R$ 60k</p>
+          <div class="bg-ink-800/60 p-6 sm:p-7">
+            <p class="readout text-xs uppercase tracking-[0.16em] text-economy">depois · comprimido</p>
+            <p class="mt-4 text-sm leading-relaxed text-content">
+              Nova referência de objeto a cada render. Objeto inline como prop = nova ref = re-render.
+              Envolva em useMemo.
+            </p>
           </div>
         </div>
+        <div class="flex flex-col items-start gap-4 border-t border-surface-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div class="flex w-full max-w-md items-center gap-3">
+            <span class="readout w-14 shrink-0 text-xs text-content-faint">tokens</span>
+            <span class="h-2 flex-1 overflow-hidden rounded-full bg-ink-700">
+              <span class="block h-full w-[28%] rounded-full bg-economy"></span>
+            </span>
+            <span class="readout w-12 shrink-0 text-right text-sm font-semibold text-economy">−72%</span>
+          </div>
+          <span class="readout inline-flex items-center gap-2 rounded-md bg-economy/10 px-3 py-1.5 text-xs font-medium text-economy">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-economy"></span>mesma resposta
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SHADOW AI · URGÊNCIA ═══ -->
+  <section class="section" aria-labelledby="shadow-title">
+    <div class="container-x">
+      <div class="panel relative isolate overflow-hidden" data-reveal>
+        <div class="bg-graph pointer-events-none absolute inset-0 opacity-50 mask-fade-b" aria-hidden="true"></div>
+        <div class="relative grid gap-10 p-8 sm:p-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
+          <div>
+            <p class="tag">Por que agora</p>
+            <h2 id="shadow-title" class="mt-4 h-section text-balance">
+              A IA já entrou na sua empresa — com ou sem o seu controle.
+            </h2>
+            <p class="mt-5 max-w-lg text-lg text-content-muted">
+              Quando o uso de IA acontece fora do radar, dado sensível sai sem trilha e sem política.
+              Não é hipótese: já é o fator por trás de uma parcela relevante das violações de dados.
+            </p>
+          </div>
+          <div class="grid gap-px overflow-hidden rounded-xl2 border border-surface-line bg-surface-line sm:grid-cols-2">
+            {[
+              ["1 em 5", "violações de dados já têm o uso de IA sem controle como fator.", "paper"],
+              ["+US$ 670 mil", "a mais no custo médio de cada incidente ligado a esse uso.", "accent"],
+            ].map(([stat, desc, tone]) => (
+              <div class="bg-ink-800 p-6">
+                <p class:list={["readout text-4xl font-semibold", tone === "accent" ? "text-accent-soft" : "text-paper"]}>{stat}</p>
+                <p class="mt-2.5 text-sm text-content-muted">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p class="readout relative border-t border-surface-line px-8 py-3 text-xs text-content-faint sm:px-12">
+          Fonte: IBM, Cost of a Data Breach Report 2025.
+        </p>
       </div>
     </div>
   </section>
@@ -268,6 +334,14 @@ const waveArea = waveLine + ` L ${W} ${H} L 0 ${H} Z`;
               </li>
             ))}
           </ul>
+          <div class="border-t border-surface-line px-5 py-4">
+            <p class="readout text-xs uppercase tracking-[0.14em] text-content-faint">3 camadas de controle de gasto</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {["orçamento por chave", "cota por token", "teto por requisição"].map((c) => (
+                <span class="readout rounded-md bg-ink-700 px-2.5 py-1 text-xs text-content-muted">{c}</span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -279,9 +353,9 @@ const waveArea = waveLine + ` L ${W} ${H} L 0 ${H} Z`;
         <ul class="mt-7 space-y-5 text-content-muted">
           {[
             ["Modelos por time e por tarefa", "o modelo caro só para quem realmente precisa."],
-            ["Quotas de gasto em reais", "por funcionário, com teto automático e alertas antes de estourar."],
-            ["Chaves virtuais individuais", "revogue o acesso de qualquer pessoa em um clique."],
-            ["Fim do Shadow AI", "uma alternativa aprovada acaba com o uso de IA fora do controle."],
+            ["Teto de gasto que se impõe sozinho", "orçamento por chave, cota por token e teto por requisição — o corte é automático, não confiança."],
+            ["Chave virtual por pessoa", "cada um recebe a sua, com teto próprio e revogação em um clique. A credencial real do provedor nunca é exposta."],
+            ["Fim do Shadow AI", "uma alternativa aprovada acaba com o uso de IA fora do controle — sem travar a velocidade do time."],
           ].map(([t, d]) => (
             <li class="flex gap-4">
               <span class="readout mt-1 shrink-0 text-accent" aria-hidden="true">▸</span>
@@ -420,21 +494,14 @@ OPENAI_BASE_URL=<span class="text-accent-soft">{site.apiBase}</span></code></pre
   .wave-line { stroke-dashoffset: 1000; stroke-dasharray: 1000; animation: wave-draw 2.2s cubic-bezier(0.16,1,0.3,1) 0.15s forwards; }
   .wave-scan { stroke-dasharray: 34 1000; stroke-dashoffset: 1034; animation: wave-sweep 3.8s linear 2s infinite; }
   .wave-area { opacity: 0; animation: wave-fade 1s ease 1.6s forwards; }
-  .gauge-arc { stroke-dasharray: 0 100; animation: gauge-fill 1.4s cubic-bezier(0.16,1,0.3,1) 0.3s forwards; }
-  .gauge-needle { transform: rotate(-90deg); transform-origin: 100px 108px; animation: gauge-swing 1.5s cubic-bezier(0.16,1,0.3,1) 0.3s forwards; }
 
   @keyframes wave-draw { to { stroke-dashoffset: 0; } }
   @keyframes wave-sweep { to { stroke-dashoffset: 0; } }
   @keyframes wave-fade { to { opacity: 1; } }
-  @keyframes gauge-fill { to { stroke-dasharray: 60 100; } }
-  /* 0% => -90deg, 100% => +90deg ; 60% => +18deg */
-  @keyframes gauge-swing { to { transform: rotate(18deg); } }
 
   @media (prefers-reduced-motion: reduce) {
     .wave-line { stroke-dashoffset: 0; animation: none; }
     .wave-scan { display: none; }
     .wave-area { opacity: 1; animation: none; }
-    .gauge-arc { stroke-dasharray: 60 100; animation: none; }
-    .gauge-needle { transform: rotate(18deg); animation: none; }
   }
 </style>

@@ -61,6 +61,47 @@ const frameworks = [
     </div>
   </section>
 
+  <!-- GUARDRAILS DE CONTEÚDO -->
+  <section class="section border-t border-surface-line" aria-labelledby="guard-title">
+    <div class="container-x">
+      <div class="max-w-2xl" data-reveal>
+        <p class="tag">Guardrails de conteúdo</p>
+        <h2 id="guard-title" class="mt-4 h-section text-balance">Uma camada de proteção antes de qualquer dado sair para o modelo.</h2>
+        <p class="mt-5 text-lg text-content-muted">
+          Toda requisição passa por uma checagem automática — na ida e na volta — antes de chegar ao
+          provedor de IA. Você escolhe apenas alertar, bloquear ou neutralizar.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-5 lg:grid-cols-2" data-reveal style="--reveal-delay:80ms">
+        <div class="panel p-7">
+          <h3 class="text-lg font-bold text-paper">Mascaramento de dado pessoal</h3>
+          <p class="mt-3 text-content-muted">
+            CPF, e-mail, cartão e telefone são detectados e mascarados automaticamente antes de sair
+            para qualquer provedor — reduzindo o risco de exposição de dado pessoal em conformidade com a LGPD.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {["CPF", "e-mail", "cartão", "telefone"].map((b) => (
+              <span class="readout rounded-md bg-ink-700 px-2.5 py-1 text-xs text-content-muted">{b}</span>
+            ))}
+          </div>
+        </div>
+        <div class="panel p-7">
+          <h3 class="text-lg font-bold text-paper">Guarda contra injeção de prompt</h3>
+          <p class="mt-3 text-content-muted">
+            Tentativas de sobrescrever as instruções do sistema (jailbreak, sequestro de papel) são
+            checadas antes de chegar ao modelo — com modo de alerta, bloqueio ou neutralização,
+            ajustável em tempo real sem novo deploy.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {["alertar", "bloquear", "neutralizar"].map((b) => (
+              <span class="readout rounded-md bg-ink-700 px-2.5 py-1 text-xs text-content-muted">{b}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FRAMEWORKS -->
   <section class="section border-t border-surface-line bg-ink-800/40" aria-labelledby="fw-title">
     <div class="container-x">

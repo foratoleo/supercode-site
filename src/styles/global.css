@@ -37,6 +37,11 @@
     scroll-behavior: smooth;
   }
 
+  /* Âncoras não ficam escondidas sob o header sticky (h-16) */
+  :where(section[id], [id]:target) {
+    scroll-margin-top: 5.5rem;
+  }
+
   body {
     @apply bg-ink font-sans text-content antialiased;
     -webkit-font-smoothing: antialiased;
@@ -262,8 +267,7 @@
     transform: none !important;
     transition: none !important;
   }
-  .live-dot,
-  [data-scope] {
+  .live-dot {
     animation: none !important;
   }
   *,

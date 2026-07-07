@@ -90,6 +90,9 @@ const pipeline = [
             </li>
           ))}
         </ul>
+        <p class="readout mt-7 text-sm text-content-faint">
+          Some ainda dezenas de provedores com camada gratuita: parte do seu consumo pode não gerar custo de provedor algum — antes mesmo de qualquer otimização.
+        </p>
       </div>
       <div class="panel overflow-hidden" data-reveal style="--reveal-delay:100ms">
         <div class="border-b border-surface-line px-5 py-3">
@@ -106,6 +109,18 @@ const pipeline = [
             </li>
           ))}
         </ol>
+        <div class="flex items-center justify-between gap-4 border-t border-surface-line bg-ink-800/60 px-5 py-4">
+          <div>
+            <p class="readout text-xs uppercase tracking-[0.14em] text-content-faint">caso real · sessão de agente (30 min)</p>
+            <p class="mt-1 text-sm text-content-muted">saída de terminal, testes e build filtrados</p>
+          </div>
+          <p class="readout shrink-0 text-right text-sm">
+            <span class="text-content line-through decoration-content-faint/50">118.000</span>
+            <span class="text-content-faint"> → </span>
+            <span class="font-semibold text-economy">23.900</span>
+            <span class="block text-xs text-economy">−80% tokens</span>
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -165,7 +180,55 @@ const pipeline = [
         <h2 id="obs-title" class="mt-4 h-section text-balance">Cada requisição registrada. Cada centavo rastreado.</h2>
         <p class="mt-5 text-lg text-content-muted">Visibilidade completa de custo e desempenho, com trilha de auditoria pronta para responder qualquer pergunta de compliance.</p>
       </div>
-      <div class="mt-12 grid gap-px overflow-hidden rounded-xl2 border border-surface-line bg-surface-line sm:grid-cols-2 lg:grid-cols-4" data-reveal style="--reveal-delay:80ms">
+      <!-- Recibo por requisição + trilha de auditoria de agente -->
+      <div class="mt-12 grid gap-6 lg:grid-cols-2" data-reveal style="--reveal-delay:80ms">
+        <div class="panel overflow-hidden">
+          <div class="flex items-center justify-between border-b border-surface-line px-5 py-3">
+            <span class="readout text-xs uppercase tracking-[0.16em] text-content-faint">recibo · por requisição</span>
+            <span class="readout flex items-center gap-1.5 text-xs text-economy"><span class="live-dot inline-block h-1.5 w-1.5 rounded-full bg-economy"></span>tempo real</span>
+          </div>
+          <dl class="divide-y divide-surface-line">
+            {[
+              ["modelo", "roteado automaticamente", false],
+              ["tokens", "412 entrada · 118 saída", false],
+              ["custo", "R$ 0,0018", false],
+              ["economia vs. tabela", "R$ 0,0121", true],
+              ["cache", "acerto", true],
+            ].map(([k, v, eco]) => (
+              <div class="flex items-center justify-between gap-4 px-5 py-3">
+                <dt class="readout text-xs uppercase tracking-[0.12em] text-content-faint">{k}</dt>
+                <dd class:list={["readout text-sm", eco ? "font-semibold text-economy" : "text-content"]}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="border-t border-surface-line px-5 py-3 text-xs text-content-muted">Cada chamada chega com o preço já etiquetado — some para faturar, compare para provar a economia.</p>
+        </div>
+
+        <div class="panel overflow-hidden">
+          <div class="flex items-center justify-between border-b border-surface-line px-5 py-3">
+            <span class="readout text-xs uppercase tracking-[0.16em] text-content-faint">trilha de auditoria · ações de agentes</span>
+          </div>
+          <ul class="divide-y divide-surface-line">
+            {[
+              ["deploy-bot", "deploy_staging", "340ms", "ok"],
+              ["suporte", "consulta_pedido", "120ms", "ok"],
+              ["draft-bot", "enviar_email", "—", "negado"],
+              ["rag-worker", "buscar_documento", "88ms", "ok"],
+            ].map(([agent, tool, ms, status]) => (
+              <li class="flex items-center gap-3 px-5 py-3 text-sm">
+                <span class:list={["readout shrink-0", status === "negado" ? "text-accent" : "text-economy"]} aria-hidden="true">{status === "negado" ? "⨯" : "✓"}</span>
+                <span class="readout text-content-faint">agente</span>
+                <span class="font-medium text-paper">{agent}</span>
+                <span class="readout truncate text-content-muted">{tool}</span>
+                <span class:list={["readout ml-auto shrink-0 text-xs", status === "negado" ? "text-accent" : "text-content-faint"]}>{status === "negado" ? "negado · escopo" : ms}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="border-t border-surface-line px-5 py-3 text-xs text-content-muted">Toda ação de agente deixa rastro — inclusive as recusas, com o motivo exato da negativa.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-px overflow-hidden rounded-xl2 border border-surface-line bg-surface-line sm:grid-cols-2 lg:grid-cols-4" data-reveal style="--reveal-delay:140ms">
         {observ.map(([t, d]) => (
           <div class="group bg-ink-800 p-6 transition-colors hover:bg-ink-700">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent/70 transition-colors group-hover:bg-accent"></span>
@@ -177,30 +240,78 @@ const pipeline = [
     </div>
   </section>
 
-  <!-- PILAR 4 · SKILLS / MCPs -->
+  <!-- PILAR 4 · AGENTES, SKILLS E MCPs -->
   <section class="section" aria-labelledby="skills-title">
     <div class="container-x">
-      <div class="panel relative isolate overflow-hidden" data-reveal>
-        <div class="bg-graph pointer-events-none absolute inset-0 opacity-50 mask-fade-b" aria-hidden="true"></div>
-        <div class="relative grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.15fr_1fr]">
-          <div>
-            <p class="tag">Só a Supercode faz</p>
-            <h2 id="skills-title" class="mt-4 h-section text-balance">Estenda o gateway com as skills e os MCPs da sua empresa.</h2>
-            <p class="mt-5 max-w-lg text-lg text-content-muted">
-              Conecte servidores MCP e skills próprios para dar aos times acesso controlado às
-              ferramentas internas — tudo pela mesma camada de governança, logs e economia que já
-              protege o resto da operação de IA.
-            </p>
-          </div>
-          <ul class="grid gap-3">
-            {["MCP servers próprios", "Skills customizadas por time", "Acesso controlado a ferramentas internas", "Mesma governança e auditoria do gateway"].map((x) => (
-              <li class="panel-inset flex items-center gap-3 px-4 py-3.5 text-sm text-content">
-                <span class="readout text-accent" aria-hidden="true">+</span>{x}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div class="max-w-2xl" data-reveal>
+        <p class="tag">Agentes, skills e MCPs</p>
+        <h2 id="skills-title" class="mt-4 h-section text-balance">
+          Rode os agentes, as skills e os MCPs da sua empresa — com governança de verdade.
+        </h2>
+        <p class="mt-5 text-lg text-content-muted">
+          Ter um servidor MCP virou commodity. O que diferencia é o controle em volta dele: permissão
+          por ferramenta, auditoria de cada chamada e um único padrão aberto para os agentes que seu
+          time já usa.
+        </p>
       </div>
+
+      <div class="mt-12 grid gap-px overflow-hidden rounded-xl2 border border-surface-line bg-surface-line md:grid-cols-3" data-reveal style="--reveal-delay:80ms">
+        {[
+          ["Permissão por ferramenta", "Cada agente só enxerga e executa o que foi autorizado. Ações sensíveis — mexer em orçamento, disparar deploy — exigem escopo explícito. Nega por padrão."],
+          ["Auditoria de cada chamada", "Quem chamou, qual ferramenta, com que resultado e em quanto tempo — tudo registrado, sem expor em texto puro o conteúdo sensível do prompt."],
+          ["Um padrão aberto", "O mesmo protocolo que Claude Code, Cursor, Copilot e outros já falam — conecte local ou remoto, sem formato proprietário de importação."],
+        ].map(([t, d]) => (
+          <div class="bg-ink-800 p-7">
+            <h3 class="text-lg font-bold text-paper" style="font-stretch:105%">{t}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-content-muted">{d}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 panel flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7" data-reveal style="--reveal-delay:120ms">
+        <div>
+          <h3 class="text-base font-bold text-paper">Seu time usa a ferramenta que já usa</h3>
+          <p class="mt-1.5 text-sm text-content-muted">Mais de 20 agentes de código compatíveis, configurados por um único comando — sem trocar de editor nem reescrever chave em cada máquina.</p>
+        </div>
+        <ul class="flex flex-wrap gap-2">
+          {["Claude Code", "Cursor", "Copilot", "Cline", "Continue", "Codex", "Aider"].map((x) => (
+            <li class="readout rounded-md bg-ink-700 px-2.5 py-1 text-xs text-content-muted">{x}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILAR 5 · COMITÊ DE IA (opcional) -->
+  <section class="section border-t border-surface-line" aria-labelledby="fusion-title">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div data-reveal>
+        <p class="tag">Modo opcional</p>
+        <h2 id="fusion-title" class="mt-4 h-section text-balance">Um comitê de IA para as decisões que não podem errar.</h2>
+        <p class="mt-5 text-lg text-content-muted">
+          Para uma mudança de risco, uma resposta a incidente ou uma decisão de arquitetura, a pergunta
+          não precisa depender de um único modelo. Um painel responde em paralelo e um modelo juiz
+          sintetiza a resposta final, apontando consenso e contradições.
+        </p>
+        <p class="readout mt-6 text-sm text-content-faint">
+          Ligado só quando precisão importa mais que custo por requisição — várias chamadas de modelo por resposta, sob seu controle.
+        </p>
+      </div>
+      <ol class="panel divide-y divide-surface-line overflow-hidden" data-reveal style="--reveal-delay:100ms">
+        {[
+          ["01", "A pergunta vai para um painel", "Vários modelos recebem o mesmo prompt, em paralelo."],
+          ["02", "O painel responde", "Cada modelo entrega sua resposta completa, de forma independente."],
+          ["03", "Um juiz sintetiza", "Um modelo consolida consenso, contradições e pontos cegos em uma resposta única."],
+        ].map(([n, t, d]) => (
+          <li class="flex gap-4 px-6 py-5">
+            <span class="readout shrink-0 text-sm text-accent">{n}</span>
+            <div>
+              <h3 class="font-semibold text-paper">{t}</h3>
+              <p class="mt-1 text-sm text-content-muted">{d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 

@@ -54,7 +54,7 @@ const isActive = (href: string) => path === href || path === href + "/";
     >
       <nav aria-label="Navegação mobile" class="flex flex-col gap-1">
         {nav.map((item) => (
-          <a href={item.href} class="rounded-md px-3 py-2.5 text-content-muted hover:bg-surface-soft hover:text-paper">
+          <a href={item.href} class="flex min-h-11 items-center rounded-md px-3 text-content-muted hover:bg-surface-soft hover:text-paper">
             {item.label}
           </a>
         ))}

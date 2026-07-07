@@ -1,0 +1,207 @@
+---
+// Calculadora de economia: o visitante estima o ganho com o próprio gasto.
+// Modelo multiplicativo (as alavancas não somam linearmente) com teto de 85%.
+// Renderiza um cenário padrão no servidor (funciona sem JS); o script apenas aprimora.
+const DEFAULTS = { gasto: 50000, repet: 40, simples: 45 };
+const K = { cacheMax: 0.6, routeMax: 0.55, compress: 0.15, cap: 0.85 };
+
+const frac = (repet: number, simples: number) => {
+  const fCache = (repet / 100) * K.cacheMax;
+  const fRoute = (simples / 100) * K.routeMax;
+  const total = 1 - (1 - fCache) * (1 - fRoute) * (1 - K.compress);
+  return {
+    total: Math.min(total, K.cap),
+    cache: fCache,
+    route: fRoute,
+    compress: K.compress,
+  };
+};
+
+const brl = (n: number) =>
+  "R$ " + Math.round(n).toLocaleString("pt-BR");
+
+const d = frac(DEFAULTS.repet, DEFAULTS.simples);
+const savedR = DEFAULTS.gasto * d.total;
+---
+<div
+  class="panel overflow-hidden"
+  data-calc
+  data-cache-max={K.cacheMax}
+  data-route-max={K.routeMax}
+  data-compress={K.compress}
+  data-cap={K.cap}
+>
+  <div class="flex items-center justify-between border-b border-surface-line px-5 py-3">
+    <span class="readout text-xs uppercase tracking-[0.16em] text-content-faint">calculadora · seu cenário</span>
+    <span class="readout flex items-center gap-1.5 text-xs text-economy">
+      <span class="live-dot inline-block h-1.5 w-1.5 rounded-full bg-economy"></span>estimativa
+    </span>
+  </div>
+
+  <div class="grid gap-0 lg:grid-cols-[1fr_0.9fr] lg:divide-x lg:divide-surface-line">
+    <!-- Entradas -->
+    <div class="space-y-6 p-6 sm:p-7">
+      <div>
+        <label for="calc-gasto" class="flex items-baseline justify-between text-sm font-medium text-content">
+          Gasto mensal com IA
+          <span class="readout text-content-faint" aria-hidden="true">R$ / mês</span>
+        </label>
+        <div class="mt-2 flex items-center gap-2 rounded-md border border-surface-line bg-ink-700 px-4 focus-within:border-accent/70">
+          <span class="readout text-content-faint">R$</span>
+          <input
+            id="calc-gasto"
+            data-calc-gasto
+            type="number"
+            inputmode="numeric"
+            min="1000"
+            step="1000"
+            value={DEFAULTS.gasto}
+            class="readout w-full bg-transparent py-3 text-lg text-paper outline-none"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="calc-repet" class="flex items-baseline justify-between text-sm font-medium text-content">
+          Tráfego repetitivo
+          <span class="readout text-accent-soft" data-calc-repet-out>{DEFAULTS.repet}%</span>
+        </label>
+        <input id="calc-repet" data-calc-repet type="range" min="0" max="100" step="5" value={DEFAULTS.repet} class="calc-range mt-3 w-full" />
+        <p class="mt-1.5 text-xs text-content-faint">Suporte, FAQ, buscas recorrentes — onde o cache mais atua.</p>
+      </div>
+
+      <div>
+        <label for="calc-simples" class="flex items-baseline justify-between text-sm font-medium text-content">
+          Tarefas simples
+          <span class="readout text-accent-soft" data-calc-simples-out>{DEFAULTS.simples}%</span>
+        </label>
+        <input id="calc-simples" data-calc-simples type="range" min="0" max="100" step="5" value={DEFAULTS.simples} class="calc-range mt-3 w-full" />
+        <p class="mt-1.5 text-xs text-content-faint">Classificação, extração, resumo curto — roteáveis para modelos mais baratos.</p>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="flex flex-col justify-between gap-6 bg-ink-800/60 p-6 sm:p-7">
+      <div>
+        <p class="readout text-xs uppercase tracking-[0.16em] text-content-faint">economia estimada</p>
+        <p class="mt-2 flex items-baseline gap-2">
+          <span class="readout text-4xl font-semibold text-economy sm:text-5xl" data-calc-saved>{brl(savedR)}</span>
+          <span class="readout text-sm text-content-muted">/mês</span>
+        </p>
+        <p class="mt-1 text-sm text-content-muted">
+          <span class="readout font-semibold text-paper" data-calc-pct>{Math.round(d.total * 100)}%</span> de redução no cenário informado.
+        </p>
+      </div>
+
+      <div class="space-y-2.5">
+        {([
+          ["Cache inteligente", "cache", d.cache],
+          ["Roteamento por custo", "route", d.route],
+          ["Compressão de contexto", "compress", d.compress],
+        ] as [string, string, number][]).map(([label, key, f]) => {
+          const pct = Math.min(Math.round(f * 100), 100);
+          return (
+            <div class="flex items-center gap-3">
+              <span class="w-40 shrink-0 text-xs text-content-muted">{label}</span>
+              <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-700">
+                <span class="block h-full rounded-full bg-economy/80" data-calc-bar={key} style={`width:${pct}%`}></span>
+              </span>
+              <span class="readout w-12 shrink-0 text-right text-xs text-economy" data-calc-lever={key}>−{pct}%</span>
+            </div>
+          );
+        })}
+      </div>
+
+      <p class="readout text-xs leading-relaxed text-content-faint">
+        As alavancas se combinam, não se somam. Resultado típico entre 40% e 70%; cenários de alto
+        volume repetitivo podem chegar a 85%. Cálculo baseado em faixas públicas de mercado — o número
+        real é medido no seu ambiente.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-calc]");
+  if (root) {
+    const cacheMax = Number(root.dataset.cacheMax);
+    const routeMax = Number(root.dataset.routeMax);
+    const compress = Number(root.dataset.compress);
+    const cap = Number(root.dataset.cap);
+
+    const gasto = root.querySelector<HTMLInputElement>("[data-calc-gasto]")!;
+    const repet = root.querySelector<HTMLInputElement>("[data-calc-repet]")!;
+    const simples = root.querySelector<HTMLInputElement>("[data-calc-simples]")!;
+    const repetOut = root.querySelector<HTMLElement>("[data-calc-repet-out]")!;
+    const simplesOut = root.querySelector<HTMLElement>("[data-calc-simples-out]")!;
+    const savedOut = root.querySelector<HTMLElement>("[data-calc-saved]")!;
+    const pctOut = root.querySelector<HTMLElement>("[data-calc-pct]")!;
+
+    const brl = (n: number) => "R$ " + Math.round(n).toLocaleString("pt-BR");
+
+    const setLever = (key: string, f: number) => {
+      const pct = Math.round(f * 100);
+      const bar = root.querySelector<HTMLElement>(`[data-calc-bar="${key}"]`);
+      const val = root.querySelector<HTMLElement>(`[data-calc-lever="${key}"]`);
+      if (bar) bar.style.width = Math.min(pct, 100) + "%";
+      if (val) val.textContent = "−" + pct + "%";
+    };
+
+    const update = () => {
+      const g = Math.max(0, Number(gasto.value) || 0);
+      const r = Number(repet.value) / 100;
+      const s = Number(simples.value) / 100;
+      const fCache = r * cacheMax;
+      const fRoute = s * routeMax;
+      const total = Math.min(1 - (1 - fCache) * (1 - fRoute) * (1 - compress), cap);
+
+      repetOut.textContent = repet.value + "%";
+      simplesOut.textContent = simples.value + "%";
+      savedOut.textContent = brl(g * total);
+      pctOut.textContent = Math.round(total * 100) + "%";
+      setLever("cache", fCache);
+      setLever("route", fRoute);
+      setLever("compress", compress);
+    };
+
+    [gasto, repet, simples].forEach((el) => el.addEventListener("input", update));
+    update();
+  }
+</script>
+
+<style>
+  .calc-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 99px;
+    background: oklch(0.315 0.012 255);
+    accent-color: oklch(0.70 0.17 55);
+    cursor: pointer;
+  }
+  .calc-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    background: oklch(0.81 0.145 62);
+    border: 2px solid oklch(0.145 0.006 255);
+    box-shadow: 0 0 0 1px oklch(0.70 0.17 55 / 0.5);
+  }
+  .calc-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    background: oklch(0.81 0.145 62);
+    border: 2px solid oklch(0.145 0.006 255);
+  }
+  [data-calc-bar] {
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-calc-bar] {
+      transition: none;
+    }
+  }
+</style>
